@@ -1,0 +1,176 @@
+<fieldset class="passo" data-title="Seus dados">
+  <legend>Seus dados</legend>
+  <label class="campo inteiro">
+    <span>Como a gente te chama?</span>
+    <input type="text" name="name" autocomplete="name" placeholder="Seu nome ou apelido" required />
+  </label>
+  <label class="campo">
+    <span>WhatsApp com DDD</span>
+    <input
+      type="tel"
+      name="whatsapp"
+      autocomplete="tel-national"
+      placeholder="(00) 00000-0000"
+      maxlength="15"
+      required
+    />
+  </label>
+  <label class="campo">
+    <span>
+      Idade
+      <small>(opcional)</small>
+    </span>
+    <input type="number" name="age" inputmode="numeric" min="1" step="1" placeholder="25" />
+  </label>
+  <label class="campo">
+    <span>
+      Cidade ou bairro
+      <small>(opcional)</small>
+    </span>
+    <input type="text" name="city" autocomplete="address-level2" placeholder="Campinas, Taquaral" />
+  </label>
+  <label class="campo">
+    <span>
+      Instagram
+      <small>(opcional)</small>
+    </span>
+    <input
+      type="text"
+      name="instagram"
+      placeholder="Nome de usuário"
+      autocapitalize="none"
+      spellcheck="false"
+    />
+  </label>
+</fieldset>
+<fieldset class="passo" data-title="Como servir">
+  <legend>Como servir</legend>
+  <fieldset class="escolhas inteiro lista">
+    <legend>
+      Como você gostaria de ajudar?
+      <small>(opcional)</small>
+    </legend>
+    <div>
+      <label>
+        <input type="checkbox" name="how_to_help" value="Levar doações (Alimentos e Agasalhos)" />
+        <span>Levar alimentos e agasalhos</span>
+      </label>
+      <label>
+        <input type="checkbox" name="how_to_help" value="Servir no dia da ação" />
+        <span>Servir no dia da ação</span>
+      </label>
+      <label>
+        <input type="checkbox" name="how_to_help" value="Ajudar na organização pré-evento" />
+        <span>Ajudar na organização antes do encontro</span>
+      </label>
+      <label>
+        <input type="checkbox" name="how_to_help" value="Oferecer um talento especial" />
+        <span>Oferecer um talento especial</span>
+      </label>
+      <label>
+        <input type="checkbox" name="how_to_help" value="Apoiar no transporte e logística" />
+        <span>Apoiar o transporte e a logística</span>
+      </label>
+    </div>
+  </fieldset>
+  <fieldset class="escolhas inteiro">
+    <legend>
+      Que dons e habilidades você quer compartilhar?
+      <small>(opcional)</small>
+    </legend>
+    <div>
+      <label>
+        <input type="checkbox" name="talents" value="Escuta e Acolhimento" />
+        <span>Escuta e acolhimento</span>
+      </label>
+      <label>
+        <input type="checkbox" name="talents" value="Psicologia / Aconselhamento" />
+        <span>Psicologia e aconselhamento</span>
+      </label>
+      <label>
+        <input type="checkbox" name="talents" value="Oração e Apoio Espiritual" />
+        <span>Oração e apoio espiritual</span>
+      </label>
+      <label>
+        <input type="checkbox" name="talents" value="Educação / Reforço Escolar" />
+        <span>Educação e reforço escolar</span>
+      </label>
+      <label>
+        <input type="checkbox" name="talents" value="Alimentação e Cozinha" />
+        <span>Alimentação e cozinha</span>
+      </label>
+      <label>
+        <input type="checkbox" name="talents" value="Fotografia / Mídia" />
+        <span>Fotografia e mídia</span>
+      </label>
+      <label>
+        <input type="checkbox" name="talents" value="Cabeleireiro / Barbeiro" />
+        <span>Cabelo e barba</span>
+      </label>
+      <label>
+        <input type="checkbox" name="talents" value="Música / Artes" />
+        <span>Música e artes</span>
+      </label>
+    </div>
+  </fieldset>
+  <label class="campo inteiro">
+    <span>
+      Outro talento
+      <small>(opcional)</small>
+    </span>
+    <input type="text" name="other_talent" placeholder="Conte o que mais você sabe fazer." />
+  </label>
+</fieldset>
+<fieldset class="passo" data-title="Disponibilidade">
+  <legend>Disponibilidade</legend>
+  <fieldset class="escolhas inteiro lista">
+    <legend>
+      Quando você pode ajudar?
+      <small>(opcional)</small>
+    </legend>
+    <div>
+      <label>
+        <input type="checkbox" name="availability" value="Posso ajudar no dia da ação" />
+        <span>Posso ajudar no dia da ação</span>
+      </label>
+      <label>
+        <input type="checkbox" name="availability" value="Chego antes para ajudar a montar/organizar" />
+        <span>Posso chegar antes para montar e organizar</span>
+      </label>
+      <label>
+        <input type="checkbox" name="availability" value="Posso ficar depois para desmontar" />
+        <span>Posso ficar depois para desmontar</span>
+      </label>
+    </div>
+  </fieldset>
+  <fieldset class="escolhas inteiro lista">
+    <legend>
+      Você pode ajudar no transporte?
+      <small>(opcional)</small>
+    </legend>
+    <div>
+      <label>
+        <input type="checkbox" name="logistics" value="Tenho carro/picape à disposição" />
+        <span>Tenho carro ou picape à disposição</span>
+      </label>
+      <label>
+        <input type="checkbox" name="logistics" value="Posso dar carona para voluntários/doações" />
+        <span>Posso dar carona ou transportar doações</span>
+      </label>
+    </div>
+  </fieldset>
+  <label class="campo inteiro">
+    <span>
+      O que te motiva a servir com a gente?
+      <small>(opcional)</small>
+    </span>
+    <textarea name="motivation" rows="3" placeholder="Escreva do seu jeito."></textarea>
+  </label>
+  <label class="campo inteiro">
+    <span>
+      Mais algum detalhe importante?
+      <small>(opcional)</small>
+    </span>
+    <textarea name="notes" rows="2" placeholder="Há algo que a equipe precisa saber?"></textarea>
+  </label>
+</fieldset>

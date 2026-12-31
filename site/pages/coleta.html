@@ -1,0 +1,79 @@
+<fieldset class="passo" data-title="Sua doação">
+  <legend>Sua doação</legend>
+  <label class="campo">
+    <span>Seu nome</span>
+    <input type="text" name="name" autocomplete="name" placeholder="Como você se chama?" required />
+  </label>
+  <label class="campo">
+    <span>WhatsApp com DDD</span>
+    <input
+      type="tel"
+      name="whatsapp"
+      autocomplete="tel-national"
+      placeholder="(00) 00000-0000"
+      maxlength="15"
+      required
+    />
+  </label>
+  <label class="campo">
+    <span>
+      Cidade ou bairro
+      <small>(opcional)</small>
+    </span>
+    <input type="text" name="city" autocomplete="address-level2" placeholder="Campinas, Taquaral" />
+  </label>
+  <label class="campo">
+    <span>
+      Região da coleta
+      <small>(opcional)</small>
+    </span>
+    <input type="text" name="pickup_region" placeholder="Centro, zona norte…" />
+  </label>
+  <fieldset class="escolhas inteiro">
+    <legend>
+      O que você quer doar?
+      <small>(escolha pelo menos uma opção)</small>
+    </legend>
+    <div>
+      <label>
+        <input type="checkbox" name="talents" value="Cesta básica" />
+        <span>Alimentos ou cesta básica</span>
+      </label>
+      <label>
+        <input type="checkbox" name="talents" value="Roupas" />
+        <span>Roupas</span>
+      </label>
+      <label>
+        <input type="checkbox" name="talents" value="Calçados" />
+        <span>Calçados</span>
+      </label>
+      <label>
+        <input type="checkbox" name="talents" value="Cobertores / agasalhos" />
+        <span>Cobertores ou agasalhos</span>
+      </label>
+      <label>
+        <input type="checkbox" name="talents" value="Itens de higiene" />
+        <span>Itens de higiene</span>
+      </label>
+      <label>
+        <input type="checkbox" name="talents" value="Brinquedos" />
+        <span>Brinquedos</span>
+      </label>
+      <label>
+        <input type="checkbox" name="talents" value="Outros" />
+        <span>Outros itens</span>
+      </label>
+    </div>
+  </fieldset>
+  <label class="campo inteiro">
+    <span>
+      Observações
+      <small>(opcional)</small>
+    </span>
+    <textarea
+      name="notes"
+      rows="3"
+      placeholder="Conte o que vai doar e quais dias funcionam pra você."
+    ></textarea>
+  </label>
+</fieldset>

@@ -1,0 +1,645 @@
+.form-area {
+  display: grid;
+  grid-template-columns: minmax(0, 47fr) minmax(0, 53fr);
+  align-items: stretch;
+  background: #10100f;
+}
+.form-area [hidden] {
+  display: none !important;
+}
+.form-lead {
+  background: var(--ink);
+  isolation: isolate;
+  align-self: start;
+  position: sticky;
+  top: 74px;
+  min-height: max(620px, 100svh - 74px);
+  display: flex;
+  align-items: end;
+  padding: clamp(48px, 6.8vw, 100px) 3.5vw clamp(54px, 4.5vw, 92px)
+    max(var(--gutter), calc((100vw - 1500px) / 2));
+  color: #f8f7f2;
+}
+.form-lead > div {
+  min-width: 0;
+  width: 100%;
+}
+.form-lead img,
+.form-lead::after,
+.form-lead::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.form-lead img {
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.05);
+  object-position: 50% 34%;
+  z-index: -2;
+}
+.form-lead::before,
+.form-lead::after {
+  content: '';
+}
+.form-lead::before {
+  background:
+    linear-gradient(0deg, #090908f5 0, #090908e3 20%, #0c0c0b94 47%, #0d0d0c11 70%),
+    linear-gradient(85deg, #0b0b09a8, transparent 80%);
+}
+.form-lead::after {
+  background: url(../assets/papel.webp);
+  opacity: 0.09;
+  mix-blend-mode: screen;
+}
+.page-cadastrovoluntario .form-lead img {
+  object-position: 50% 65%;
+}
+.page-oracao .form-lead img {
+  object-position: 50% 68%;
+}
+.form-lead h1 {
+  margin: 20px 0 15px;
+  font-size: min(7.35vw, 117px);
+  line-height: 1.04;
+  white-space: nowrap;
+}
+.form-lead h1,
+.passo > legend,
+.form-done h2,
+.form-preview h2 {
+  mask: var(--tinta, none) 0 0/490px;
+}
+.form-lettering {
+  color: var(--gold);
+  width: auto;
+  max-width: 100%;
+  height: 1.5em;
+  margin: -0.2em 0 0.1em -0.14em;
+  transform: rotate(-4deg);
+}
+.page-oracao .form-lettering {
+  margin-top: 0.055em;
+}
+.page-cadastro .form-lead h1 {
+  font-size: min(5.5vw, 90px);
+}
+.page-cadastro .form-lettering {
+  height: 1.88em;
+}
+.form-lead p:not(.kicker) {
+  font-size: clamp(17px, 1.3vw, 22px);
+  max-width: 22.5em;
+  line-height: 1.54;
+  text-wrap: pretty;
+}
+.form-content {
+  display: flex;
+  align-items: center;
+  background: #f6f4ec;
+  padding: clamp(40px, 4vw, 86px) max(var(--gutter), calc((100vw - 1500px) / 2)) clamp(48px, 5vw, 98px)
+    clamp(48px, 5.65vw, 110px);
+  min-width: 0;
+}
+.form-content.paper::before {
+  opacity: 0.047;
+}
+/* Borda do papel recortado sobre a fotografia. */
+.form-content::after {
+  content: '';
+  position: absolute;
+  right: calc(100% - 1px);
+  inset-block: 0;
+  width: 16px;
+  background: inherit;
+  background-image: linear-gradient(#f6f4ecec, #f6f4ecec), url(../assets/papel.webp);
+  clip-path: polygon(
+    100% 0,
+    100% 100%,
+    76% 100%,
+    53% 98%,
+    60% 97%,
+    33% 95%,
+    42% 94%,
+    19% 91%,
+    35% 89%,
+    21% 87%,
+    30% 85%,
+    27% 84%,
+    41% 80%,
+    29% 78%,
+    42% 74%,
+    39% 71%,
+    51% 69%,
+    27% 68%,
+    32% 65%,
+    20% 64%,
+    29% 63%,
+    9% 58%,
+    12% 55%,
+    31% 54%,
+    26% 51%,
+    46% 49%,
+    41% 48%,
+    54% 47%,
+    57% 44%,
+    34% 42%,
+    39% 39%,
+    32% 38%,
+    41% 36%,
+    35% 31%,
+    21% 29%,
+    37% 28%,
+    31% 26%,
+    48% 21%,
+    38% 19%,
+    57% 17%,
+    54% 14%,
+    76% 10%,
+    51% 7%,
+    47% 3%,
+    37% 0
+  );
+  pointer-events: none;
+}
+.form-shell {
+  width: 100%;
+  min-width: 0;
+  scroll-margin-top: 30px;
+  max-width: 650px;
+  margin-inline: auto;
+}
+.form-area fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.form-area .passo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 21px 17px;
+}
+.inteiro {
+  grid-column: 1/-1;
+}
+.form-area legend {
+  padding: 0;
+}
+.passo > legend,
+.form-done h2,
+.form-preview h2 {
+  font:
+    400 clamp(38px, 3.75vw, 68px) / 1.09 Anton,
+    Impact,
+    sans-serif;
+  letter-spacing: -0.016em;
+  text-transform: uppercase;
+}
+.passo > legend {
+  margin: 0 0 30px;
+}
+.page-oracao .passo > legend::after {
+  content: '';
+  display: inline-block;
+  margin-left: 0.18em;
+  width: 0.96em;
+  height: 1em;
+  vertical-align: middle;
+  background: var(--gold);
+  rotate: 8deg;
+  mask: center/contain no-repeat
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 93 90' fill='none' stroke='black' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M48 82C28 64 2 51 6 26C10 6 32 9 41 37C48 14 65 0 80 11C102 30 63 58 48 80C29 63 7 39 15 22C21 9 35 21 42 41C51 20 65 8 77 17C92 30 62 51 50 83'/%3E%3C/svg%3E");
+}
+.campo,
+.escolhas legend,
+.aceite {
+  font-size: 15px;
+  font-weight: 750;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+.campo small,
+.escolhas small {
+  font-size: 13px;
+  font-weight: 500;
+  color: #5b5a54;
+}
+.campo {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+.campo input,
+.campo textarea {
+  font:
+    500 16px/1.43 'DM Sans',
+    sans-serif;
+  width: 100%;
+  border: 1px solid #14140f77;
+  background: #ffffff8a;
+  padding: 14px 16px;
+  color: var(--ink);
+  border-radius: 3px;
+  transition:
+    box-shadow 0.2s,
+    border-color 0.2s;
+  min-width: 0;
+}
+.campo textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+.page-oracao .campo textarea {
+  line-height: 1.7;
+  background-image: repeating-linear-gradient(
+    transparent 0 calc(1.7em - 1px),
+    #19160c16 calc(1.7em - 1px) 1.7em
+  );
+  background-origin: content-box;
+  background-clip: padding-box;
+}
+.campo input:focus,
+.campo textarea:focus {
+  outline: 0;
+  box-shadow: 0 0 0 3px var(--gold);
+  border-color: #58501f;
+  background-color: white;
+}
+.campo input::placeholder,
+.campo textarea::placeholder {
+  color: #706e66;
+  opacity: 1;
+}
+.form-area input[aria-invalid='true'],
+.form-area textarea[aria-invalid='true'] {
+  border-color: #95261b;
+}
+.escolhas legend {
+  margin-bottom: 10px;
+}
+.escolhas > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+.escolhas.lista > div {
+  grid-template-columns: 1fr;
+}
+.escolhas label,
+.aceite {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-weight: 550;
+  font-size: 15px;
+  line-height: 1.34;
+}
+.escolhas label {
+  padding: 12px 13px;
+  min-height: 48px;
+  border: 1px solid #17161152;
+  border-radius: 5px;
+  background: #fff8;
+}
+.escolhas label:hover {
+  border-color: var(--ink);
+}
+.escolhas label:has(input:checked) {
+  background: #cebd6745;
+  border-color: #2a2710;
+  box-shadow: inset 0 0 0 1px #2a2710;
+}
+.escolhas input,
+.aceite input {
+  accent-color: #151515;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  cursor: pointer;
+}
+.aceite {
+  font-weight: 600;
+  align-items: start;
+}
+.aceite input {
+  margin-top: 2px;
+}
+.andamento {
+  display: flex;
+  align-items: center;
+  color: #4f4c44;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  font-weight: 800;
+  gap: 20px;
+  white-space: nowrap;
+  margin: 0 0 20px;
+}
+.andamento progress {
+  width: 100%;
+  flex: 1;
+  height: 6px;
+  border: none;
+  appearance: none;
+  background: #10100f1c;
+}
+.andamento progress::-webkit-progress-bar {
+  background: #10100f12;
+}
+.andamento progress::-webkit-progress-value {
+  background: var(--gold);
+}
+.andamento progress::-moz-progress-bar {
+  background: var(--gold);
+}
+.form-actions,
+.form-back {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.form-actions {
+  margin-top: 30px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.form-area .pill {
+  gap: 18px;
+  padding-inline: 26px;
+  min-height: 54px;
+  color: var(--ink);
+  background: var(--gold);
+  font-size: 16px;
+}
+.form-actions .form-back[hidden] + .pill {
+  width: 100%;
+}
+.form-area .pill:hover {
+  background: var(--ink);
+  color: white;
+}
+.form-area button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+.form-back,
+.form-reset {
+  font-size: 15px;
+  font-weight: 750;
+}
+.form-back .icon {
+  rotate: 180deg;
+}
+.form-aviso {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 13px;
+  color: #50504a;
+  line-height: 1.6;
+}
+.form-aviso a,
+.form-reset {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.form-error:not(:empty) {
+  display: block;
+  color: #882915;
+  margin-top: 18px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.campo .form-error:not(:empty) {
+  margin-top: 0;
+  font-size: 14px;
+}
+.escolhas .form-error:not(:empty) {
+  margin: 0 0 12px;
+  font-size: 14px;
+}
+.passo:has(.form-error) .campo {
+  justify-content: flex-start;
+}
+.form-done > .icon {
+  width: 65px;
+  height: 65px;
+  color: #8a7929;
+}
+.form-done h2,
+.form-preview h2 {
+  margin: 20px 0;
+}
+.form-done p {
+  margin-bottom: 26px;
+}
+.form-done h2:focus,
+.form-preview h2:focus {
+  outline: none;
+}
+.form-preview dt {
+  font-size: 14px;
+  color: #57564d;
+  font-weight: 650;
+  margin-top: 13px;
+}
+.form-preview dd {
+  margin: 4px 0 0;
+  line-height: 1.35;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 17px;
+}
+.form-preview .text-link {
+  margin-top: 18px;
+}
+@media (max-width: 1120px) {
+  .form-content {
+    padding-inline: 4vw;
+  }
+  .form-lead {
+    padding-inline: 4vw;
+  }
+  .page-cadastro .form-lead h1 {
+    font-size: 5.3vw;
+  }
+  .form-lead h1 {
+    font-size: 7vw;
+  }
+  .escolhas label {
+    font-size: 14px;
+  }
+  .form-area .pill {
+    padding-inline: 20px;
+    gap: 12px;
+  }
+}
+@media (min-width: 841px) and (max-width: 980px) {
+  .page-coleta .form-area .passo,
+  .page-cadastrovoluntario .form-area .passo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (min-width: 841px) and (min-height: 690px) and (max-height: 830px) {
+  .form-lead h1 {
+    font-size: min(7vw, 11.6svh);
+  }
+  .page-cadastro .form-lead h1 {
+    font-size: min(5.4vw, 8.9svh);
+  }
+  .form-lead p:not(.kicker) {
+    font-size: 17px;
+  }
+}
+@media (min-width: 841px) and (max-height: 689px) {
+  .form-lead {
+    top: calc(100svh - 620px);
+  }
+  .form-lead h1 {
+    font-size: min(7vw, 80px);
+  }
+  .page-cadastro .form-lead h1 {
+    font-size: min(5.4vw, 62px);
+  }
+  .form-lead p:not(.kicker) {
+    font-size: 17px;
+  }
+}
+@media (max-width: 840px) {
+  .form-area {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .form-lead {
+    position: relative;
+    top: 0;
+    min-height: 0;
+    padding: 45px var(--gutter);
+  }
+  .form-lead h1 {
+    font-size: clamp(56px, 9vw, 80px);
+    margin: 15px 0;
+  }
+  .page-cadastro .form-lead h1 {
+    font-size: 7.4vw;
+  }
+  .form-lead img {
+    width: 59%;
+    left: auto;
+    mask-image: linear-gradient(90deg, transparent, #000 47%);
+    object-position: 50% 41%;
+  }
+  .form-lead::before {
+    background:
+      linear-gradient(90deg, #10100fcc 14%, #10100f8f 55%, transparent 83%),
+      linear-gradient(10deg, #10100ff0, transparent 76%);
+  }
+  .form-lead p:not(.kicker) {
+    max-width: 58%;
+    font-size: 16px;
+  }
+  .form-content {
+    padding: 40px var(--gutter) 54px;
+  }
+  .form-content::after {
+    inset: auto 0 calc(100% - 1px);
+    width: 100%;
+    height: 13px;
+    clip-path: polygon(
+      0 100%,
+      100% 100%,
+      100% 57%,
+      93% 54%,
+      89% 21%,
+      85% 37%,
+      81% 29%,
+      76% 47%,
+      73% 16%,
+      65% 10%,
+      62% 27%,
+      58% 20%,
+      55% 38%,
+      51% 39%,
+      49% 59%,
+      47% 42%,
+      42% 57%,
+      40% 47%,
+      37% 52%,
+      33% 31%,
+      31% 36%,
+      29% 25%,
+      22% 28%,
+      18% 16%,
+      14% 44%,
+      12% 41%,
+      7% 63%,
+      5% 49%,
+      3% 47%,
+      0 27%
+    );
+  }
+  .form-area .kicker {
+    font-size: 10px;
+  }
+  .form-shell {
+    scroll-margin-top: 19px;
+  }
+}
+@media (max-width: 560px) {
+  .form-lead {
+    padding-block: 33px 39px;
+  }
+  .form-lead img {
+    width: 65%;
+    object-position: 50% 36%;
+  }
+  .form-lead h1 {
+    font-size: 12.4vw;
+  }
+  .page-cadastro .form-lead h1 {
+    font-size: 9.4vw;
+  }
+  .form-lead p:not(.kicker) {
+    max-width: 88%;
+    font-size: 15px;
+  }
+  .page-oracao .form-lead h1 {
+    font-size: 11vw;
+  }
+  .page-oracao .form-lead p:not(.kicker) {
+    font-size: 14px;
+  }
+  .form-area .passo {
+    gap: 17px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .passo > legend {
+    margin-bottom: 22px;
+  }
+  .form-content {
+    padding-top: 30px;
+  }
+  .escolhas:has([type='checkbox']) > div {
+    grid-template-columns: 1fr;
+  }
+  .form-actions {
+    gap: 18px;
+  }
+  .form-back {
+    gap: 5px;
+    font-size: 14px;
+  }
+  .form-actions .pill {
+    min-height: 51px;
+    font-size: 14px;
+    gap: 9px;
+    padding-inline: 18px;
+  }
+  .form-aviso {
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,705 @@
+/* A marca do encontro fica em preto e branco. As fotos mantêm a luz do palco. */
+.page-acenaecristo :is(.masthead, main, footer) {
+  --ink: #070707;
+  --cream: white;
+  --gold: white;
+  color: white;
+}
+.cena-live {
+  display: grid;
+  grid-template-columns: 49% 51%;
+  min-height: clamp(590px, min(calc(100svh - var(--nav-height)), 58vw), 980px);
+  background: #fff;
+  color: #080808;
+}
+.cena-copy {
+  align-self: center;
+  padding: clamp(44px, 4vw, 86px) 5%;
+  text-align: center;
+}
+.cena-copy .kicker {
+  justify-content: center;
+  font-size: clamp(10px, 0.8vw, 14px);
+}
+.cena-copy .kicker::after,
+.cena-copy .kicker::before {
+  content: '';
+  width: 28px;
+  height: 1.5px;
+  background: currentColor;
+}
+#cena-name {
+  width: clamp(244px, min(28vw, 46svh), 520px);
+  max-width: 83%;
+  margin: clamp(28px, 2.75vw, 60px) auto;
+}
+#cena-name svg {
+  width: 100%;
+  height: auto;
+}
+.cena-motto {
+  font-size: clamp(21px, 1.95vw, 38px);
+  letter-spacing: -0.045em;
+  line-height: 1.2;
+  font-weight: 900;
+}
+.cena-motto + p {
+  margin-top: 6px;
+  font-size: clamp(16px, 1.25vw, 24px);
+  letter-spacing: -0.02em;
+}
+.cena-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: clamp(26px, 2.25vw, 45px);
+  gap: 22px clamp(20px, 2vw, 45px);
+  flex-wrap: wrap;
+}
+.cena-actions .pill {
+  gap: 14px;
+}
+.cena-actions .pill:hover {
+  background: #262626;
+  color: white;
+}
+.cena-actions .text-link {
+  border-color: currentColor;
+}
+.cena-stage {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  color: #fff;
+  background: #070707;
+  --space: clamp(24px, 3vw, 70px);
+}
+.cena-frames,
+.cena-frames figure,
+.cena-frames img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.cena-frames img {
+  object-fit: cover;
+  object-position: 50% 52%;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+.cena-frames figure::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 68%, #000b 94%, #000d);
+  pointer-events: none;
+}
+.cena-controls:not([hidden]) {
+  position: absolute;
+  bottom: var(--space);
+  height: 46px;
+  display: flex;
+  align-items: center;
+  z-index: 1;
+}
+.cena-controls {
+  right: var(--space);
+  gap: 10px;
+}
+.cena-controls .circle {
+  width: 46px;
+  height: 46px;
+}
+.cena-controls span {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  margin-right: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.cena-stamp:not([hidden]) {
+  position: absolute;
+  right: var(--space);
+  top: var(--space);
+  display: grid;
+  place-items: center;
+  width: clamp(99px, 9vw, 160px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: #000;
+  background: #fff;
+  box-shadow: 0 0 0 2px #000;
+  transition:
+    background-color 0.24s,
+    transform 0.4s;
+}
+.cena-orbit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  fill: currentColor;
+  font:
+    900 15px 'DM Sans',
+    sans-serif;
+  letter-spacing: 1.5px;
+  transition: transform 0.85s cubic-bezier(0.2, 0.8, 0.35, 1);
+}
+.cena-stamp .icon {
+  width: 35%;
+  height: 35%;
+  stroke-width: 1.5;
+  rotate: -14deg;
+}
+.cena-stamp:is(:hover, :focus-visible) {
+  transform: scale(1.08);
+}
+.cena-stamp:is(:hover, :focus-visible) .cena-orbit {
+  transform: rotate(180deg);
+}
+.cena-local {
+  background: #fff;
+  color: #080808;
+  border-top: 1px solid #0002;
+}
+.cena-local .kicker::before,
+.cena-local .text-link {
+  --gold: #080808;
+}
+.cena-local .wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 3vw;
+}
+.cena-invite {
+  padding-block: var(--gap);
+  background: var(--ink);
+  border-bottom: 1px solid #fff3;
+}
+
+/* O cabeçalho encolhe ao rolar. Compense também a altura anterior no salto para a igreja. */
+.cena-local {
+  scroll-margin-top: max(0px, var(--nav-height) - 74px);
+}
+@media (max-width: 700px) {
+  .cena-local {
+    scroll-margin-top: max(0px, var(--nav-height) - 65px);
+  }
+}
+.cena-invite .wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px 5vw;
+  align-items: center;
+}
+.cena-editor {
+  align-self: end;
+}
+.cena-editor h2 {
+  margin: 25px 0 38px;
+  line-height: 1.18;
+}
+.cena-editor h2 span {
+  color: var(--gold);
+}
+.cena-editor,
+.cena-send {
+  min-width: 0;
+  width: min(100%, 520px);
+}
+.cena-editor label,
+.cena-editor legend {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.cena-editor small {
+  font-weight: 500;
+  color: #bbb;
+}
+#cena-guest,
+.cena-send textarea {
+  display: block;
+  width: 100%;
+  border: 1px solid #ffffff70;
+  border-radius: 6px;
+  padding: 14px 16px;
+  margin: 9px 0 22px;
+  font: inherit;
+  color: #fff;
+  background: #ffffff09;
+}
+#cena-guest::placeholder {
+  color: #aaa;
+}
+#cena-guest:focus {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.cena-editor fieldset {
+  display: flex;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.cena-editor legend {
+  padding: 0;
+  margin-bottom: 8px;
+}
+.cena-editor fieldset label {
+  position: relative;
+  cursor: pointer;
+}
+.cena-editor input[type='radio'] {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+.cena-editor label span {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 17px;
+  border: 1px solid #ffffff70;
+  border-radius: 99px;
+  font-size: 14px;
+}
+.cena-editor label span::before {
+  content: '';
+  display: block;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  background: white;
+  border: 1px solid #fff8;
+}
+.cena-editor input[value='preto'] + span::before {
+  background: #000;
+}
+.cena-editor input:checked + span {
+  border-color: var(--gold);
+  background: #ffffff19;
+  color: var(--gold);
+}
+.cena-editor input:focus-visible + span {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+.cena-card {
+  grid-row: 1/3;
+  grid-column: 2;
+  width: min(87%, 475px);
+  justify-self: center;
+  transform: rotate(3deg);
+  border: 1px solid #fff5;
+  box-shadow: 12px 13px var(--gold);
+  transition: transform 0.45s;
+}
+.cena-card:hover {
+  transform: rotate(0);
+}
+.cena-card canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.cena-send {
+  display: flex;
+  align-items: center;
+  align-self: start;
+  flex-wrap: wrap;
+  gap: 18px 24px;
+}
+.cena-send .text-link {
+  font-size: 15px;
+  gap: 9px;
+}
+.cena-send .text-link:hover {
+  color: var(--gold);
+}
+.cena-send textarea[hidden] {
+  display: none;
+}
+.cena-status {
+  font-size: 15px;
+  color: var(--gold);
+  flex-basis: 100%;
+  min-height: 1.5em;
+}
+.cena-local {
+  padding-block: var(--gap);
+}
+.cena-local h2 {
+  font-size: clamp(64px, 7vw, 116px);
+  margin: 23px 0 0;
+  letter-spacing: -0.018em;
+}
+
+.cena-details > div {
+  display: flex;
+  gap: clamp(16px, 2vw, 36px);
+  border-top: 1px solid #10100f44;
+  padding: 30px 0;
+}
+.cena-details > div:last-child {
+  border-bottom: 1px solid #10100f44;
+}
+.cena-details h3 {
+  margin: 0;
+  font-size: clamp(23px, 2.2vw, 36px);
+  line-height: 1.25;
+  letter-spacing: -0.045em;
+}
+.cena-details > div > .icon {
+  width: 32px;
+  height: 32px;
+  stroke-width: 1.5;
+}
+.cena-details p {
+  max-width: 26em;
+  margin-top: 10px;
+  font-size: 17px;
+}
+.cena-details .text-link {
+  margin-top: 17px;
+}
+@media (max-width: 1024px) {
+  .cena-actions .pill {
+    font-size: 14px;
+    min-height: 47px;
+    padding-inline: 17px;
+    gap: 9px;
+  }
+  .cena-actions .text-link {
+    font-size: 14px;
+    gap: 7px;
+  }
+  .cena-local h2 {
+    font-size: 7.2vw;
+  }
+  .cena-controls span {
+    display: none;
+  }
+  .cena-live {
+    min-height: 540px;
+  }
+}
+@media (max-width: 760px) {
+  .cena-live {
+    grid-template-columns: 1fr;
+  }
+  .cena-copy {
+    padding: 34px 12px 32px;
+  }
+  #cena-name {
+    width: clamp(184px, 52vw, 264px);
+    margin: 22px auto 24px;
+  }
+  .cena-motto {
+    font-size: clamp(19px, 5.3vw, 25px);
+  }
+  .cena-motto + p {
+    font-size: 15px;
+    margin-top: 3px;
+  }
+  .cena-actions {
+    margin-top: 20px;
+    gap: 4vw;
+  }
+  .cena-stage {
+    height: clamp(310px, 101vw, 565px);
+    --space: 20px;
+  }
+  .cena-stamp:not([hidden]) {
+    width: clamp(80px, 20vw, 112px);
+  }
+  .cena-controls .circle {
+    width: 43px;
+    height: 43px;
+  }
+}
+@media (max-width: 359px) {
+  .cena-actions .pill {
+    padding: 0 13px;
+    gap: 7px;
+  }
+  .cena-actions .pill .icon:last-child {
+    display: none;
+  }
+  .cena-actions .text-link {
+    gap: 5px;
+  }
+  .cena-stage {
+    --space: 14px;
+  }
+}
+@media (max-width: 700px) {
+  .cena-local .wrap,
+  .cena-invite .wrap {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .cena-editor,
+  .cena-send {
+    justify-self: center;
+  }
+  .cena-editor h2 {
+    font-size: 14vw;
+    margin: 20px 0 26px;
+  }
+  .cena-editor label,
+  .cena-editor legend {
+    font-size: 14px;
+  }
+  .cena-card {
+    grid-area: auto;
+    width: min(78%, 320px);
+    margin: 8px auto 14px;
+    box-shadow: 7px 8px white;
+  }
+  .cena-send {
+    justify-content: center;
+  }
+  .cena-status {
+    text-align: center;
+  }
+  .cena-local h2 {
+    font-size: 14vw;
+  }
+  .cena-details > div {
+    padding: 22px 0;
+  }
+  .cena-details .text-link {
+    font-size: 14px;
+    gap: 8px;
+  }
+  .cena-details p {
+    font-size: 16px;
+  }
+}
+.cena-settings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 30px;
+}
+.cena-editor fieldset {
+  gap: 8px;
+}
+.cena-editor label span {
+  padding: 10px 14px;
+}
+.cena-shapes label span::before {
+  border-radius: 2px;
+  background: transparent;
+  width: 15px;
+  height: 19px;
+  border: 1.75px solid;
+}
+.cena-shapes input[value='stories'] + span::before {
+  width: 11px;
+}
+.cena-editor input:checked + span {
+  background: #fff;
+  color: #080808;
+}
+.cena-tones input[value='branco'] + span::before {
+  border-color: #777;
+}
+.cena-card.story-shape {
+  width: min(87%, 360px);
+}
+@media (max-width: 700px) {
+  .cena-card.story-shape {
+    width: min(82%, 277px);
+  }
+  .cena-editor {
+    width: min(100%, 420px);
+  }
+  .cena-settings {
+    column-gap: 14px;
+  }
+}
+
+/* Convite em papel. Mantém a arte inteira à vista quando muda o formato. */
+.cena-invite {
+  background:
+    linear-gradient(#050505f4, #050505fc),
+    url(../assets/papel.webp) center/450px;
+  padding-block: clamp(62px, 6.3vw, 116px);
+}
+.cena-editor h2,
+.cena-local h2 {
+  mask: var(--tinta, none) center / 500px;
+}
+.cena-editor h2 span {
+  display: inline-block;
+  position: relative;
+  padding-bottom: 0.11em;
+}
+.cena-editor h2 span::after {
+  position: absolute;
+  content: '';
+  inset: auto 0 1% -1%;
+  height: 0.095em;
+  background: white;
+  clip-path: var(--pincel);
+  rotate: -1.3deg;
+}
+.cena-editor h2 {
+  margin-bottom: 26px;
+  line-height: 1.17;
+}
+.cena-editor fieldset {
+  gap: 5px;
+}
+.cena-editor label span {
+  gap: 7px;
+  border-radius: 3px;
+  font-weight: 760;
+}
+.cena-tones input:checked + span,
+.cena-shapes input:checked + span {
+  border-radius: 3px;
+}
+.cena-card {
+  position: relative;
+}
+.cena-card::before {
+  position: absolute;
+  content: '';
+  background:
+    linear-gradient(#eee9, #fff8),
+    url(../assets/papel.webp) center / 260px;
+  width: 29%;
+  height: 5%;
+  top: -2.8%;
+  left: 35%;
+  opacity: 0.71;
+  rotate: -7deg;
+  clip-path: var(--etiqueta);
+  pointer-events: none;
+}
+.cena-card.story-shape::before {
+  height: 3.3%;
+  top: -1.8%;
+}
+.cena-send {
+  gap: 20px;
+}
+.cena-send .cena-status:empty {
+  display: none;
+}
+@media (max-width: 1080px) {
+  .cena-settings {
+    gap: 15px 17px;
+  }
+  .cena-editor label span {
+    font-size: 13px;
+    gap: 5px;
+    padding: 11px 9px;
+  }
+  .cena-send .pill {
+    padding-inline: 15px;
+    min-height: 48px;
+    gap: 9px;
+  }
+  .cena-send .text-link {
+    font-size: 14px;
+    gap: 5px;
+  }
+}
+@media (max-width: 900px) {
+  .cena-tones label span::before {
+    width: 13px;
+    height: 13px;
+  }
+  .cena-shapes label span::before {
+    display: none;
+  }
+}
+@media (max-width: 700px) {
+  .cena-invite {
+    padding-block: 32px 51px;
+  }
+  .cena-invite .wrap {
+    gap: 20px;
+  }
+  .cena-editor h2 {
+    margin: 12px 0 18px;
+    font-size: min(9.45vw, 46px);
+    display: flex;
+    align-items: baseline;
+    gap: 0.16em;
+    white-space: nowrap;
+  }
+  .cena-editor h2 br {
+    display: none;
+  }
+  .cena-editor .kicker {
+    font-size: 10px;
+  }
+  .cena-settings {
+    justify-content: space-between;
+    column-gap: 7px;
+  }
+  .cena-editor fieldset {
+    gap: 4px;
+  }
+  .cena-editor label span {
+    padding: 11px clamp(7px, 2.5vw, 15px);
+  }
+  .cena-editor legend {
+    margin-bottom: 5px;
+  }
+  #cena-guest {
+    margin: 7px 0 15px;
+    padding: 11px 12px;
+  }
+  .cena-card {
+    width: min(79%, max(210px, 31svh), 300px);
+    margin: 12px auto 8px;
+  }
+  .cena-card.story-shape {
+    width: min(74%, max(180px, 23svh), 252px);
+  }
+  .cena-send {
+    gap: 15px;
+  }
+}
+@media (min-width: 420px) and (max-width: 700px) {
+  .cena-shapes label span::before {
+    display: inline-block;
+  }
+}
+@media (max-width: 365px) {
+  .cena-editor legend,
+  .cena-editor label {
+    font-size: 13px;
+  }
+  .cena-editor label span {
+    font-size: 12px;
+    padding: 11px 7px;
+    gap: 4px;
+  }
+  .cena-tones label span::before {
+    width: 10px;
+    height: 10px;
+  }
+  .cena-send .pill {
+    font-size: 14px;
+    padding-inline: 12px;
+    gap: 6px;
+  }
+  .cena-send .text-link {
+    font-size: 13px;
+  }
+  .cena-send .text-link .icon {
+    display: none;
+  }
+}

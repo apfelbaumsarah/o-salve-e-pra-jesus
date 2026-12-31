@@ -1,0 +1,181 @@
+<section class="cena-live" aria-labelledby="cena-name">
+  <div class="cena-copy">
+    <p class="kicker">Uma iniciativa da Salve</p>
+    <h1 id="cena-name">
+      <span class="sr">A Cena é Cristo</span>
+      <span aria-hidden="true"><!--marca-cena--></span>
+    </h1>
+    <p class="cena-motto">Você é a cena. E a cena é Cristo!</p>
+    <p>Na Lighthouse Igreja, em Campinas.</p>
+    <div class="cena-actions">
+      <a href="https://www.instagram.com/acenaecristo/" target="_blank" rel="noopener" class="pill dark">
+        <svg class="icon" aria-hidden="true"><use href="#instagram" /></svg>
+        @acenaecristo
+        <svg class="icon" aria-hidden="true"><use href="#up-right" /></svg>
+      </a>
+      <a class="text-link" href="#local">
+        Como chegar
+        <svg class="icon down" aria-hidden="true"><use href="#right" /></svg>
+      </a>
+    </div>
+  </div>
+  <div class="cena-stage" role="group" aria-roledescription="carrossel" aria-label="Encontro na Lighthouse">
+    <div class="cena-frames" aria-live="polite" aria-atomic="true">
+      <figure>
+        <img
+          src="/assets/cena/bella.jpg"
+          width="480"
+          height="640"
+          fetchpriority="high"
+          alt="Bella Maccari canta diante do telão de A Cena é Cristo"
+        />
+        <figcaption class="sr">Foto 1 de 2</figcaption>
+      </figure>
+      <figure hidden>
+        <img
+          src="/assets/cena/midia.webp"
+          width="640"
+          height="640"
+          alt="Artistas cantam juntos no palco de A Cena é Cristo"
+        />
+        <figcaption class="sr">Foto 2 de 2</figcaption>
+      </figure>
+    </div>
+    <a class="cena-stamp" href="#convite" aria-label="Criar um convite personalizado" hidden>
+      <svg viewBox="0 0 150 150" aria-hidden="true" class="cena-orbit">
+        <defs>
+          <path id="cena-ring" d="M75 75m-54 0a54 54 0 1 1 108 0a54 54 0 1 1-108 0" />
+        </defs>
+        <text><textPath href="#cena-ring" textLength="336">CRIAR CONVITE • CRIAR CONVITE •</textPath></text>
+      </svg>
+      <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
+        <rect x="2" y="5" width="20" height="14" rx="2" />
+        <path d="m3 6 9 7 9-7" />
+      </svg>
+    </a>
+    <div class="cena-controls" hidden>
+      <span aria-hidden="true">01 / 02</span>
+      <button type="button" class="circle previous" aria-label="Foto anterior">
+        <svg class="icon" aria-hidden="true"><use href="#right" /></svg>
+      </button>
+      <button type="button" class="circle next" aria-label="Próxima foto">
+        <svg class="icon" aria-hidden="true"><use href="#right" /></svg>
+      </button>
+    </div>
+  </div>
+</section>
+<section id="local" aria-labelledby="aonde" class="cena-local">
+  <div class="wrap">
+    <div>
+      <p class="kicker">Onde a gente se encontra</p>
+      <h2 id="aonde">
+        Lighthouse
+        <br />
+        Igreja
+      </h2>
+    </div>
+    <div class="cena-details">
+      <div>
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 1 1 16 0Z" />
+          <circle cx="12" cy="10" r="2.7" />
+        </svg>
+        <div>
+          <h3 id="cena-city">Campinas, SP</h3>
+          <p id="cena-address">Rua Sete de Setembro, 295 · Vila Industrial</p>
+          <a
+            id="cena-map"
+            href="https://www.google.com/maps/search/?api=1&amp;query=Lighthouse+Igreja+Campinas+SP"
+            class="text-link"
+            target="_blank"
+            rel="noopener"
+          >
+            Abrir no Google Maps
+            <svg class="icon" aria-hidden="true"><use href="#up-right" /></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+          <rect x="3" y="5" width="18" height="16" rx="2" />
+          <path d="M3 10h18M8 3v4m8-4v4" />
+        </svg>
+        <div>
+          <h3>Próximo encontro</h3>
+          <p>Acompanhe o perfil de A Cena é Cristo pra saber quando a gente se encontra de novo.</p>
+          <a href="https://www.instagram.com/acenaecristo/" class="text-link" target="_blank" rel="noopener">
+            Ver a agenda no Instagram
+            <svg class="icon" aria-hidden="true"><use href="#up-right" /></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="convite" class="cena-invite" aria-labelledby="cena-invite-title" hidden>
+  <div class="wrap">
+    <div class="cena-editor">
+      <p class="kicker">Convite personalizado</p>
+      <h2 id="cena-invite-title">
+        Quem vai
+        <br />
+        <span>com você?</span>
+      </h2>
+      <label for="cena-guest">
+        Nome de quem vai com você
+        <small>(opcional)</small>
+      </label>
+      <input id="cena-guest" type="text" placeholder="Digite um nome" maxlength="26" autocomplete="off" />
+      <div class="cena-settings">
+        <fieldset class="cena-tones">
+          <legend>Fundo</legend>
+          <label>
+            <input type="radio" name="fundo" value="preto" checked />
+            <span>Preto</span>
+          </label>
+          <label>
+            <input type="radio" name="fundo" value="branco" />
+            <span>Branco</span>
+          </label>
+        </fieldset>
+        <fieldset class="cena-shapes">
+          <legend>Formato</legend>
+          <label>
+            <input type="radio" name="formato" value="feed" checked />
+            <span>Feed</span>
+          </label>
+          <label>
+            <input type="radio" name="formato" value="stories" />
+            <span>Stories</span>
+          </label>
+        </fieldset>
+      </div>
+    </div>
+    <div class="cena-card">
+      <div hidden><!--arte-cena--></div>
+      <canvas
+        width="1080"
+        height="1350"
+        role="img"
+        aria-label="Prévia do convite para A Cena é Cristo"
+      ></canvas>
+    </div>
+    <div class="cena-send">
+      <button type="button" class="pill" data-cena-download>
+        Baixar convite
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4" />
+        </svg>
+      </button>
+      <button type="button" class="text-link" data-cena-copy>
+        Copiar mensagem
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="8" y="8" width="13" height="13" rx="2" />
+          <path d="M16 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2" />
+        </svg>
+      </button>
+      <p class="cena-status" role="status"></p>
+      <textarea rows="4" readonly aria-label="Mensagem para copiar" hidden></textarea>
+    </div>
+  </div>
+</section>

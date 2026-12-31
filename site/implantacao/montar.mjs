@@ -1,0 +1,116 @@
+// No repositório Vite, esta pasta fica em site/implantacao. Só escrevemos no dist da compilação.
+import {
+  copyFileSync,
+  cpSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  writeFileSync,
+} from 'node:fs';
+import { createHash } from 'node:crypto';
+import { resolve, join, basename } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const site = fileURLToPath(new URL('../', import.meta.url));
+const read = (file) => readFileSync(file, 'utf8');
+const digest = (text) => createHash('sha256').update(text).digest('hex').slice(0, 12);
+const projeto = 'https://nqtbkvntwihznwlfxuyf.supabase.co';
+
+// Filtra o tipo da chave antes de incluir qualquer valor no JS público.
+// O servidor Supabase é responsável pela autenticação e pelas políticas de acesso.
+function publica(chave) {
+  if (/^sb_publishable_[A-Za-z0-9_-]+$/.test(chave)) return true;
+  try {
+    if (!/^eyJ[\w-]+\.[\w-]+\.[\w-]+$/.test(chave)) return false;
+    const dados = JSON.parse(Buffer.from(chave.split('.')[1], 'base64url').toString('utf8'));
+    return dados.role === 'anon' && dados.ref === new URL(projeto).hostname.split('.')[0];
+  } catch {
+    return false;
+  }
+}
+
+export function montar(dist, env) {
+  const index = join(dist, 'index.html');
+  const app = read(index);
+  if (!app.includes('id="root"') || !app.includes('src="/assets/')) {
+    throw Error('A compilação do painel Vite não foi encontrada. Execute o build do aplicativo primeiro.');
+  }
+  const producao = env.VERCEL_ENV === 'production';
+  const chave = env.VITE_SUPABASE_ANON_KEY?.trim() || '';
+  const configLocal = read(join(site, 'pages/config.js'));
+  if (!configLocal.includes("chavePublicavel: ''") || !configLocal.includes(projeto)) {
+    throw Error('Confira a configuração local do Supabase. A chave deve ficar vazia no repositório.');
+  }
+  if (producao && (!publica(chave) || env.VITE_SUPABASE_URL?.trim().replace(/\/$/, '') !== projeto)) {
+    throw Error('Confira o projeto e a chave pública do Supabase na Vercel antes de publicar.');
+  }
+  const config = producao
+    ? configLocal.replace("chavePublicavel: ''", 'chavePublicavel: ' + JSON.stringify(chave))
+    : configLocal;
+  const loja = env.VITE_STORE_WHATSAPP_NUMBER?.replace(/\D/g, '') || '';
+  if (loja && !/^\d{10,15}$/.test(loja)) throw Error('Confira o WhatsApp da loja.');
+  const ajustarLoja = (conteudo) => (loja ? conteudo.replaceAll('5519983095193', loja) : conteudo);
+
+  // A SPA antiga continua responsável pelo painel e pelas galerias dinâmicas.
+  mkdirSync(join(dist, 'admin'), { recursive: true });
+  copyFileSync(index, join(dist, 'admin/index.html'));
+  mkdirSync(join(dist, 'pages'), { recursive: true });
+  cpSync(join(site, 'assets'), join(dist, 'assets'), {
+    recursive: true,
+    force: false,
+    errorOnExist: true,
+    filter: (path) => !['.DS_Store', 'acoes', 'perfil.jpg', 'microfone.svg'].includes(basename(path)),
+  });
+  for (const name of ['app.js', 'styles.css', 'shared.js']) {
+    copyFileSync(join(site, name), join(dist, name));
+  }
+  const versoes = new Map();
+  for (const name of readdirSync(join(site, 'pages'))) {
+    if (!/\.(css|js)$/.test(name)) continue;
+    const arquivo = join('pages', name);
+    const original = read(join(site, arquivo));
+    const final = name === 'config.js' ? config : ajustarLoja(original);
+    writeFileSync(join(dist, arquivo), final);
+    if (original !== final) versoes.set(arquivo + '?v=' + digest(original), arquivo + '?v=' + digest(final));
+  }
+  const rotas = [
+    '',
+    'historia',
+    'store',
+    'oracao',
+    'voluntarios',
+    'arrecadacao',
+    'coleta',
+    'quero-servir',
+    'cadastrovoluntario',
+    'cadastro',
+    'ao-vivo',
+    'acenaecristo',
+    'qrcode',
+    'galeria',
+    'galeria/salve-pra-jesus-1-edicao',
+  ];
+  const album = rotas.at(-1);
+  for (let i = 1; i <= 13; i++) rotas.push(album + '/' + i);
+  for (const rota of rotas) {
+    let html = ajustarLoja(read(join(site, rota, 'index.html')));
+    for (const [antes, depois] of versoes) html = html.replaceAll(antes, depois);
+    mkdirSync(join(dist, rota), { recursive: true });
+    writeFileSync(join(dist, rota, 'index.html'), html);
+  }
+  for (const file of [
+    'admin/index.html',
+    'cadastro/index.html',
+    'assets/qr-cadastro.png',
+    'pages/config.js',
+  ]) {
+    if (!existsSync(join(dist, file))) throw Error('Arquivo ausente: ' + file);
+  }
+  console.log('Site público e painel montados. Formulários em modo ' + (producao ? 'produção.' : 'prévia.'));
+}
+
+if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
+  if (basename(site) !== 'site') throw Error('Este script deve ser executado dentro do projeto Vite.');
+  montar(resolve(site, '../dist'), process.env);
+}

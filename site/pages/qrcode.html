@@ -1,0 +1,92 @@
+<section class="convite paper" aria-labelledby="titulo">
+  <div class="wrap">
+    <div class="copy">
+      <p class="kicker">QR Code de cadastro</p>
+      <h1 class="editor-title" id="titulo">
+        Leve o Salve
+        <br />
+        <em>pra rua.</em>
+      </h1>
+      <p>Quem escaneia o QR Code pode pedir oração e conversar com a equipe do Salve.</p>
+      <fieldset class="qr-formato">
+        <legend class="sr">Formato de impressão em A4</legend>
+        <label>
+          <input class="sr" type="radio" name="folha" value="uma" checked />
+          <span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h14v20H5z" /></svg>
+            Cartaz A4
+          </span>
+        </label>
+        <label>
+          <input class="sr" type="radio" name="folha" value="quatro" />
+          <span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 2h6v8H4zM14 2h6v8h-6zM4 14h6v8H4zM14 14h6v8h-6z" />
+            </svg>
+            4 por folha
+          </span>
+        </label>
+      </fieldset>
+    </div>
+    <figure class="qr-cartaz">
+      <a class="qr-arte" href="/assets/cadastro-cartaz.png" target="_blank" rel="noopener">
+        <span class="sr">Ampliar o cartaz em uma nova aba.</span>
+        <picture>
+          <source media="print" srcset="/assets/cadastro-cartaz.png" />
+          <img
+            src="/assets/cadastro-previa.webp"
+            width="1080"
+            height="1527"
+            alt="Vem como você está. “Vinde a mim, todos os que estais cansados e oprimidos, e eu vos aliviarei.” Mateus 11:28. Quer conhecer Jesus? Aponte a câmera e faça seu cadastro pra conversar com a equipe do Salve."
+          />
+        </picture>
+        <picture class="qr-quatro" aria-hidden="true">
+          <source media="print" srcset="/assets/cadastro-cartaz.png" />
+          <img src="/assets/cadastro-previa.webp" width="1080" height="1527" alt="" />
+        </picture>
+        <picture class="qr-quatro" aria-hidden="true">
+          <source media="print" srcset="/assets/cadastro-cartaz.png" />
+          <img src="/assets/cadastro-previa.webp" width="1080" height="1527" alt="" />
+        </picture>
+        <picture class="qr-quatro" aria-hidden="true">
+          <source media="print" srcset="/assets/cadastro-cartaz.png" />
+          <img src="/assets/cadastro-previa.webp" width="1080" height="1527" alt="" />
+        </picture>
+      </a>
+    </figure>
+    <div class="qr-acoes">
+      <div class="editor-actions">
+        <a class="pill dark qr-uma" href="/assets/cadastro-a4.pdf" download="Salve-Cartaz-A4.pdf">
+          Baixar PDF
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2v13m-5-5 5 5 5-5M3 16v4q0 1 1 1h16q1 0 1-1v-4" />
+          </svg>
+        </a>
+        <a class="pill dark qr-quatro" href="/assets/cadastro-quatro.pdf" download="Salve-4-por-folha.pdf">
+          Baixar PDF
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2v13m-5-5 5 5 5-5M3 16v4q0 1 1 1h16q1 0 1-1v-4" />
+          </svg>
+        </a>
+        <button class="text-link" type="button" data-imprimir>
+          Imprimir
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 8V3h12v5m-12 9H3V8h18v9h-3M6 13h12v9H6z" />
+          </svg>
+        </button>
+      </div>
+      <div class="qr-outros">
+        <a href="/assets/cadastro-cartaz.png" download="Salve-Vem-como-voce-esta.png">Cartaz em PNG</a>
+        <a href="/assets/qr-cadastro.png" download="Salve-QR-Code.png">Só o QR Code</a>
+      </div>
+      <div class="qr-destino">
+        <a href="https://www.salveprajesus.com/cadastro" target="_blank" rel="noopener">
+          Abrir cadastro
+          <svg class="icon" aria-hidden="true"><use href="#up-right" /></svg>
+        </a>
+        <button type="button" data-copiar="https://www.salveprajesus.com/cadastro">Copiar link</button>
+        <p role="status" class="copiado"></p>
+      </div>
+    </div>
+  </div>
+</section>

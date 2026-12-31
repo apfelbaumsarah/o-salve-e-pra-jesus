@@ -1,0 +1,59 @@
+// Testa só a montagem. Não carrega o painel, nem acessa o Supabase.
+import assert from 'node:assert/strict';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { runInNewContext } from 'node:vm';
+import { montar } from './montar.mjs';
+
+const pasta = mkdtempSync(join(tmpdir(), 'salve-teste-'));
+let tmp;
+const ref = 'nqtbkvntwihznwlfxuyf';
+const mock = { VERCEL_ENV: 'production', VITE_SUPABASE_URL: 'https://' + ref + '.supabase.co' };
+const fakeJwt = (role) =>
+  ['eyJ0ZXN0IjoxfQ', Buffer.from(JSON.stringify({ role, ref })).toString('base64url'), 'simulado'].join('.');
+const spa = '<div id="root"></div><script src="/assets/aplicativo.js"></script>';
+const ler = (path) => readFileSync(join(tmp, path), 'utf8');
+function preparar(chave, extras = {}) {
+  tmp = mkdtempSync(join(pasta, 'dist-'));
+  mkdirSync(join(tmp, 'assets'));
+  writeFileSync(join(tmp, 'assets/aplicativo.js'), 'original');
+  writeFileSync(join(tmp, 'index.html'), spa);
+  montar(tmp, { ...mock, VITE_SUPABASE_ANON_KEY: chave, ...extras });
+}
+try {
+  for (const chave of ['', 'sb_secret_teste', fakeJwt('service_role')]) {
+    assert.throws(() => preparar(chave), /chave pública/);
+  }
+  assert.throws(
+    () => preparar('sb_publishable_teste', { VITE_SUPABASE_URL: 'https://errado.invalid' }),
+    /chave pública/,
+  );
+  for (const [modo, chave] of [
+    ['preview', 'sb_publishable_teste'],
+    ['production', 'sb_publishable_teste'],
+    ['production', fakeJwt('anon')],
+  ]) {
+    preparar(chave, { VERCEL_ENV: modo });
+    const ctx = { window: {} };
+    runInNewContext(ler('pages/config.js'), ctx);
+    const cfg = ctx.window.salveConfig;
+    assert.equal(cfg.chavePublicavel, modo === 'production' ? chave : '');
+    assert.deepEqual(Array.from(cfg.origens), [
+      'https://www.salveprajesus.com',
+      'https://www.salveprajesus.org',
+    ]);
+    assert.equal(ler('admin/index.html'), spa);
+    assert.equal(ler('assets/aplicativo.js'), 'original');
+    assert.match(ler('index.html'), /Vem conhecer a Cristo/);
+    assert.ok(!existsSync(join(tmp, 'revisao')));
+    for (const rota of ['oracao', 'cadastro', 'cadastrovoluntario', 'quero-servir', 'coleta']) {
+      assert.match(ler(rota + '/index.html'), /pages\/config\.js\?v=[a-f0-9]{12}/);
+    }
+    assert.ok(existsSync(join(tmp, 'galeria/salve-pra-jesus-1-edicao/13/index.html')));
+    assert.ok(existsSync(join(tmp, 'assets/cadastro-a4.pdf')));
+  }
+} finally {
+  rmSync(pasta, { recursive: true, force: true });
+}
+console.log('Integração simulada aprovada.');

@@ -1,8 +1,10 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build && node site/build.mjs && node site/test.mjs && node site/implantacao/montar.mjs",
+  "outputDirectory": "dist",
+  "trailingSlash": true,
   "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
+    { "source": "/admin/:path*", "destination": "/admin/index.html" },
+    { "source": "/galeria/:slug/:page*", "destination": "/admin/index.html" }
   ]
 }

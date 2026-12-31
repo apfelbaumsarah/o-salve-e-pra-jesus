@@ -1,0 +1,104 @@
+<section class="album-page" aria-labelledby="album-title">
+  <div class="album-banner">
+    <img src="/assets/fotos/arquibancada.webp" class="album-back" alt="" />
+    <div class="wrap">
+      <a href="/galeria/" class="album-return">
+        <svg class="icon" aria-hidden="true"><use href="#right" /></svg>
+        Galeria
+      </a>
+      <h1 id="album-title">
+        O Salve
+        <span>1ª edição</span>
+      </h1>
+      <p>
+        <time datetime="2026-04-21">21 de abril de 2026</time>
+        <span>·</span>
+        Taquaral, Campinas
+      </p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="album-filters" id="favoritas" role="group" aria-label="Filtrar fotos" hidden>
+      <button type="button" class="album-all" aria-pressed="true">Todas as fotos</button>
+      <button type="button" class="album-bookmarks" aria-pressed="false">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 21 3.2 12C-2 6 6-1 12 6.6 18-1 26 6 20.8 12Z" />
+        </svg>
+        Favoritas
+        <span data-fav-count>0</span>
+      </button>
+    </div>
+    <p class="album-feedback sr" role="status"></p>
+    <div class="album-empty" hidden>
+      <h2>Suas favoritas</h2>
+      <p>Toque no coração de uma foto para guardar seus momentos aqui.</p>
+      <button type="button" class="pill">
+        Ver todas as fotos
+        <svg class="icon" aria-hidden="true"><use href="#right" /></svg>
+      </button>
+    </div>
+    <div class="album-fallback">
+      <a href="https://www.salveprajesus.com/galeria/salve-pra-jesus-1-edicao" class="text-link">
+        Acessar o álbum original
+        <svg class="icon" aria-hidden="true"><use href="#up-right" /></svg>
+      </a>
+    </div>
+    <div class="album-grid" role="group" aria-label="Fotos da primeira edição"></div>
+  </div>
+  <template id="album-heart">
+    <button type="button" class="album-heart" aria-pressed="false" aria-label="Foto favorita">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 21 3.2 12C-2 6 6-1 12 6.6 18-1 26 6 20.8 12Z" />
+      </svg>
+    </button>
+  </template>
+  <template id="album-pager">
+    <div class="album-bar">
+      <p class="album-range"></p>
+      <div role="group" class="album-pagination" aria-label="Páginas do álbum">
+        <a class="circle album-prev" aria-label="Página anterior">
+          <svg class="icon" aria-hidden="true"><use href="#right" /></svg>
+        </a>
+        <label class="album-select">
+          <span aria-hidden="true"></span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" /></svg>
+          <select aria-label="Ir para a página"></select>
+        </label>
+        <a class="circle album-next" aria-label="Próxima página">
+          <svg class="icon" aria-hidden="true"><use href="#right" /></svg>
+        </a>
+      </div>
+    </div>
+  </template>
+  <dialog class="album-viewer" aria-label="Foto ampliada">
+    <div class="album-toolbar">
+      <a class="album-save" download>
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M12 2v13m-5-5 5 5 5-5M3 16v4q0 1 1 1h16q1 0 1-1v-4" />
+        </svg>
+        Baixar
+      </a>
+      <a class="album-original" target="_blank" rel="noopener">
+        Ver original
+        <svg class="icon" aria-hidden="true"><use href="#up-right" /></svg>
+      </a>
+      <button class="circle close" type="button" aria-label="Fechar foto" autofocus>
+        <svg class="icon" aria-hidden="true"><use href="#close" /></svg>
+      </button>
+    </div>
+    <figure class="album-frame">
+      <div class="album-stage">
+        <img alt="" />
+        <p class="album-loading" role="status"></p>
+      </div>
+      <figcaption aria-live="polite" aria-atomic="true"></figcaption>
+    </figure>
+    <button class="circle album-prev" type="button" aria-label="Foto anterior">
+      <svg class="icon" aria-hidden="true"><use href="#right" /></svg>
+    </button>
+    <button class="circle album-next" type="button" aria-label="Próxima foto">
+      <svg class="icon" aria-hidden="true"><use href="#right" /></svg>
+    </button>
+    <p class="album-save-status" role="status"></p>
+  </dialog>
+</section>

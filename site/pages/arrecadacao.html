@@ -1,0 +1,154 @@
+<section class="acao-topo acao-doar" aria-labelledby="titulo-acao">
+  <div class="wrap acao-dupla">
+    <div>
+      <p class="kicker">Arrecadação</p>
+      <h1 id="titulo-acao">
+        Doe
+        <br />
+        <span>alimentos.</span>
+      </h1>
+      <p class="acao-texto">
+        Ajude a colocar comida na mesa de famílias de Campinas. Você pode levar os mantimentos ao local do
+        encontro durante o culto ou combinar uma coleta com a equipe do Salve.
+      </p>
+      <div class="acao-botoes">
+        <a class="pill" href="#mantimentos">
+          Ver o que doar
+          <svg class="icon down" aria-hidden="true"><use href="#right" /></svg>
+        </a>
+        <a class="text-link" href="/coleta/" data-link-coleta>
+          Combinar coleta
+          <svg class="icon" aria-hidden="true"><use href="#up-right" /></svg>
+        </a>
+      </div>
+    </div>
+    <figure class="acao-foto">
+      <img
+        src="/assets/fotos/familia.webp"
+        alt="Homem com uma criança no colo durante o Salve no Taquaral"
+        width="595"
+        height="891"
+        fetchpriority="high"
+      />
+      <svg class="acao-raios" viewBox="0 0 117 110" fill="currentColor" aria-hidden="true">
+        <path
+          d="M8 71C13 42 12 3 25 2L33 6C36 17 16 69 8 71ZM32 81Q65 18 84 22Q99 28 84 39L39 80L36 79Z M47 101Q101 77 113 89Q119 101 108 102L52 105L49 103L43 104Z"
+        />
+      </svg>
+      <figcaption>Amar é repartir</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="paper acao-listas" id="mantimentos" aria-labelledby="titulo-alimentos">
+  <div class="wrap">
+    <p class="kicker">Lista de mantimentos</p>
+    <h2 id="titulo-alimentos">O que levar?</h2>
+    <p class="acao-dica">
+      Pode ser um item ou vários. Se quiser combinar a coleta, marque o que você pretende doar.
+    </p>
+    <div class="acao-colunas">
+      <div role="group" aria-labelledby="alimentacao">
+        <svg viewBox="0 0 48 48" class="icon" aria-hidden="true">
+          <path
+            d="M4 20c0 10 7 18 20 18s20-8 20-18ZM11 27c1 3 4 5 7 6m-4 5v4h20v-4M17 5c-5 5 4 6-1 10m9-12c-6 5 5 6-1 12m9-10c-5 5 4 6-1 10"
+          />
+        </svg>
+        <h3 id="alimentacao">Pra todo dia</h3>
+        <label>
+          <input type="checkbox" value="Arroz" />
+          Arroz
+        </label>
+        <label>
+          <input type="checkbox" value="Feijão" />
+          Feijão
+        </label>
+        <label>
+          <input type="checkbox" value="Macarrão" />
+          Macarrão
+        </label>
+        <label>
+          <input type="checkbox" value="Óleo" />
+          Óleo
+        </label>
+      </div>
+      <div role="group" aria-labelledby="desjejum">
+        <svg viewBox="0 0 48 48" class="icon" aria-hidden="true">
+          <path
+            d="M6 16h27v12c0 6-5 10-13 10S6 34 6 28Zm27 3h4a6 6 0 1 1 0 12h-4M3 42h34M13 5c-3 2 3 4 0 6M20 3c-4 3 4 5 0 8m7-6c-3 2 3 4 0 6"
+          />
+        </svg>
+        <h3 id="desjejum">Pro café da manhã</h3>
+        <label>
+          <input type="checkbox" value="Café" />
+          Café
+        </label>
+        <label>
+          <input type="checkbox" value="Açúcar" />
+          Açúcar
+        </label>
+        <label>
+          <input type="checkbox" value="Leite em pó" />
+          Leite em pó
+        </label>
+        <label>
+          <input type="checkbox" value="Biscoitos" />
+          Biscoitos
+        </label>
+      </div>
+      <div role="group" aria-labelledby="complementos">
+        <svg viewBox="0 0 48 48" class="icon" aria-hidden="true">
+          <ellipse cx="24" cy="10" rx="15" ry="5" />
+          <path d="M9 10v28c0 7 30 7 30 0V10M9 18c0 7 30 7 30 0M9 32c0 7 30 7 30 0M20 10h6m-6 18h8" />
+        </svg>
+        <h3 id="complementos">Pra completar</h3>
+        <label>
+          <input type="checkbox" value="Sardinha" />
+          Sardinha
+        </label>
+        <label>
+          <input type="checkbox" value="Molho de tomate" />
+          Molho de tomate
+        </label>
+        <label>
+          <input type="checkbox" value="Enlatados" />
+          Enlatados
+        </label>
+      </div>
+    </div>
+    <div class="acao-coleta">
+      <div>
+        <p aria-live="polite" id="lista-resumo">
+          A equipe entra em contato pelo WhatsApp para combinar os detalhes.
+        </p>
+        <button id="lista-limpar" type="button" hidden>Limpar seleção</button>
+      </div>
+      <a class="pill dark" href="/coleta/" id="lista-continuar" data-link-coleta>
+        Combinar coleta
+        <svg class="icon" aria-hidden="true"><use href="#up-right" /></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="acao-chamada paper" aria-labelledby="titulo-convite">
+  <div class="wrap">
+    <div>
+      <h2 id="titulo-convite">Outras formas de ajudar</h2>
+      <p>
+        Você também pode receber as famílias, entregar doações, ajudar com o transporte e a montagem ou
+        oferecer seu tempo pra ouvir e orar com alguém.
+      </p>
+    </div>
+    <div class="acao-botoes">
+      <a class="pill dark" href="/cadastrovoluntario/">
+        Quero ser voluntário
+        <svg class="icon" aria-hidden="true"><use href="#up-right" /></svg>
+      </a>
+      <a class="text-link" href="/voluntarios/">
+        Conhecer as equipes
+        <svg class="icon" aria-hidden="true"><use href="#up-right" /></svg>
+      </a>
+    </div>
+  </div>
+</section>

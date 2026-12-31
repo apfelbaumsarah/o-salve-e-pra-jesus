@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Revisão das páginas · O Salve é pra Jesus</title>
+    <link rel="icon" href="../assets/favicon.svg" />
+    <style>
+      @font-face {
+        font-family: 'DM Sans';
+        src: url('../assets/fonts/dm-sans.woff2') format('woff2');
+        font-weight: 100 1000;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+        height: 100dvh;
+        background: #32312c;
+        color: #131312;
+        font:
+          650 14px 'DM Sans',
+          sans-serif;
+        --gold: #cebd67;
+      }
+      header,
+      section,
+      a,
+      button {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      header {
+        background: #f6f4ec;
+        border-bottom: 1px solid #10100f40;
+        justify-content: space-between;
+        padding: 10px 2.5vw;
+        position: relative;
+        z-index: 1;
+      }
+      p {
+        font-weight: 850;
+        margin: 0;
+        font-size: 13px;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+      }
+      p span {
+        font-weight: 550;
+        color: #5b5a55;
+        margin-left: 9px;
+      }
+      select,
+      a,
+      button {
+        font: inherit;
+        cursor: pointer;
+        background: transparent;
+        text-decoration: none;
+        height: 38px;
+        color: inherit;
+        border-radius: 7px;
+        border: 1px solid #12121044;
+      }
+      select {
+        min-width: 218px;
+        padding: 0 10px;
+        max-width: 55vw;
+        font-size: 15px;
+      }
+      button,
+      a {
+        padding: 0 11px;
+        gap: 6px;
+        justify-content: center;
+      }
+      button:hover,
+      a:hover,
+      button[aria-pressed='true'] {
+        background: var(--gold);
+      }
+      :focus-visible {
+        outline: 3px solid #2677c2;
+        outline-offset: 2px;
+      }
+      svg {
+        height: 19px;
+        width: 19px;
+        display: block;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      #contador {
+        font-variant-numeric: tabular-nums;
+      }
+      #isolada {
+        background: #161615;
+        color: white;
+      }
+      #isolada:hover {
+        color: var(--gold);
+      }
+      main {
+        flex: 1;
+        min-height: 0;
+        display: grid;
+        place-items: center;
+      }
+      iframe {
+        color-scheme: light;
+        background: #111;
+        border: none;
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .compacto {
+        padding: 12px;
+      }
+      .compacto iframe {
+        max-width: 390px;
+        max-height: 844px;
+        box-shadow: 0 0 16px #0005;
+      }
+      @media (max-width: 1050px) {
+        p span {
+          display: none;
+        }
+        header,
+        section {
+          gap: 7px;
+        }
+        #isolada span {
+          display: none;
+        }
+      }
+      @media (max-width: 760px) {
+        p,
+        #modo {
+          display: none;
+        }
+        #contador {
+          display: none;
+        }
+        header {
+          padding: 7px 10px;
+        }
+        button,
+        a {
+          padding: 0 8px;
+        }
+        select {
+          min-width: 0;
+          max-width: calc(100vw - 155px);
+          font-size: 14px;
+          padding: 0 3px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <p>
+        Salve
+        <span>Prévia local</span>
+      </p>
+      <section aria-label="Navegação da prévia">
+        <button type="button" id="voltar" aria-label="Página anterior">
+          <svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7" /></svg>
+        </button>
+        <select aria-label="Escolher página" id="pagina">
+          <option value="">Início</option>
+          <option value="historia/">O movimento</option>
+          <option value="acenaecristo/">A Cena é Cristo</option>
+          <option value="galeria/">Galeria</option>
+          <option value="galeria/salve-pra-jesus-1-edicao/">Álbum da 1ª edição</option>
+          <option value="ao-vivo/">Vídeos</option>
+          <option value="oracao/">Pedido de oração</option>
+          <option value="store/">Salve Store</option>
+          <option value="cadastro/">Quero conhecer Jesus</option>
+          <option value="voluntarios/">Voluntariado</option>
+          <option value="cadastrovoluntario/">Quero servir</option>
+          <option value="arrecadacao/">Arrecadação</option>
+          <option value="coleta/">Coleta de doações</option>
+          <option value="qrcode/">QR Code</option>
+        </select>
+        <button type="button" id="avancar" aria-label="Próxima página">
+          <svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></svg>
+        </button>
+        <span id="contador" role="status"></span>
+      </section>
+      <section aria-label="Exibição">
+        <button type="button" id="modo" aria-pressed="false">
+          <svg viewBox="0 0 24 24">
+            <rect x="6" y="2" width="12" height="20" rx="2" />
+            <path d="M11 18h2" />
+          </svg>
+          Celular
+        </button>
+        <a href="../" id="isolada" target="_blank" rel="noopener" aria-label="Abrir página em nova aba">
+          <span>Abrir página</span>
+          <svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg>
+        </a>
+      </section>
+    </header>
+    <main>
+      <iframe title="Página selecionada do Salve" allow="fullscreen; autoplay; clipboard-write"></iframe>
+    </main>
+    <script>
+      const frame = document.querySelector('iframe');
+      const mode = document.getElementById('modo');
+      const selector = document.getElementById('pagina');
+      const openLink = document.getElementById('isolada');
+      const options = Array.from(selector.options);
+      const root = new URL('../', location.href);
+      const url = (opt) =>
+        new URL(opt.value + (location.protocol === 'file:' ? 'index.html' : ''), root).href;
+      function highlight(index) {
+        selector.selectedIndex = index;
+        document.getElementById('contador').textContent =
+          String(index + 1).padStart(2, '0') + ' / ' + options.length;
+        frame.title = 'Prévia de ' + options[index].text;
+        openLink.href = url(options[index]);
+        const path = options[index].value.split('/').filter(Boolean).pop() || 'inicio';
+        history.replaceState(null, '', '#' + path);
+      }
+      function navigate(index) {
+        const target = (index + options.length) % options.length;
+        highlight(target);
+        frame.src = openLink.href;
+      }
+      frame.addEventListener('load', () => {
+        if (location.protocol === 'file:') return;
+        const win = frame.contentWindow;
+        try {
+          const path = win.location.pathname;
+          const match = options.findLastIndex((opt) => path.startsWith(new URL(url(opt)).pathname));
+          if (match !== -1) {
+            highlight(match);
+            openLink.href = win.location.href;
+          }
+        } catch {}
+      });
+      document.getElementById('voltar').onclick = () => navigate(selector.selectedIndex - 1);
+      document.getElementById('avancar').onclick = () => navigate(selector.selectedIndex + 1);
+      selector.onchange = () => navigate(selector.selectedIndex);
+      mode.onclick = () =>
+        mode.setAttribute('aria-pressed', document.querySelector('main').classList.toggle('compacto'));
+      function followHash() {
+        const path = location.hash.slice(1) + '/';
+        const index = options.findIndex((opt) => opt.value === path || opt.value.endsWith('/' + path));
+        navigate(Math.max(0, index));
+      }
+      window.addEventListener('hashchange', followHash);
+      followHash();
+    </script>
+  </body>
+</html>

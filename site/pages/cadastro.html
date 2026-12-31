@@ -1,0 +1,100 @@
+<fieldset class="passo" data-title="Seus dados">
+  <legend>Seus dados</legend>
+  <label class="campo inteiro">
+    <span>Nome completo</span>
+    <input type="text" name="name" autocomplete="name" placeholder="Seu nome completo" required />
+  </label>
+  <label class="campo">
+    <span>WhatsApp com DDD</span>
+    <input
+      type="tel"
+      name="whatsapp"
+      autocomplete="tel-national"
+      placeholder="(00) 00000-0000"
+      maxlength="15"
+      required
+    />
+  </label>
+  <label class="campo">
+    <span>
+      E-mail
+      <small>(opcional)</small>
+    </span>
+    <input type="email" name="email" autocomplete="email" placeholder="Digite seu e-mail" />
+  </label>
+  <label class="campo">
+    <span>
+      Cidade
+      <small>(opcional)</small>
+    </span>
+    <input type="text" name="city" autocomplete="address-level2" placeholder="Sua cidade" />
+  </label>
+  <label class="campo">
+    <span>
+      Bairro
+      <small>(opcional)</small>
+    </span>
+    <input type="text" name="neighborhood" autocomplete="address-level3" placeholder="Seu bairro" />
+  </label>
+</fieldset>
+<fieldset class="passo" data-title="Sua caminhada">
+  <legend>Sua caminhada</legend>
+  <fieldset class="escolhas inteiro">
+    <legend>Você frequenta alguma igreja?</legend>
+    <div>
+      <label>
+        <input type="radio" name="attends_church" value="true" required />
+        <span>Sim</span>
+      </label>
+      <label>
+        <input type="radio" name="attends_church" value="false" required />
+        <span>Não</span>
+      </label>
+    </div>
+  </fieldset>
+  <fieldset class="escolhas inteiro">
+    <legend>Você tem uma Bíblia em casa?</legend>
+    <div>
+      <label>
+        <input type="radio" name="has_bible" value="true" required />
+        <span>Sim</span>
+      </label>
+      <label>
+        <input type="radio" name="has_bible" value="false" required />
+        <span>Não</span>
+      </label>
+    </div>
+  </fieldset>
+  <fieldset class="escolhas inteiro lista">
+    <legend>Como está sua caminhada com Jesus hoje?</legend>
+    <div>
+      <label>
+        <input type="radio" name="decisao" value="christian" required />
+        <span>Já caminho com Jesus</span>
+      </label>
+      <label>
+        <input type="radio" name="decisao" value="today" required />
+        <span>Entreguei minha vida a Jesus hoje</span>
+      </label>
+      <label>
+        <input type="radio" name="decisao" value="returning" required />
+        <span>Já caminhei com Jesus e quero voltar</span>
+      </label>
+      <label>
+        <input type="radio" name="decisao" value="learning" required />
+        <span>Ainda estou conhecendo Jesus e quero saber mais</span>
+      </label>
+    </div>
+  </fieldset>
+  <label class="campo inteiro">
+    <span>
+      Pedido de oração
+      <small>(opcional)</small>
+    </span>
+    <textarea name="prayer_request" rows="3" placeholder="Como podemos orar por você?"></textarea>
+  </label>
+  <label class="aceite inteiro">
+    <input type="checkbox" name="wants_updates" value="true" />
+    <span>Quero receber avisos dos próximos encontros do Salve.</span>
+  </label>
+</fieldset>

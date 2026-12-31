@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1080" />
+    <meta name="robots" content="noindex" />
+    <title>A 2ª edição vem aí! · O Salve é pra Jesus</title>
+    <link rel="stylesheet" href="../assets/tinta.css" />
+    <style>
+      @font-face {
+        font-family: Anton;
+        src: url('../assets/fonts/anton.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: DM Sans;
+        src: url('../assets/fonts/dm-sans.woff2') format('woff2');
+        font-weight: 100 1000;
+      }
+      :root {
+        --gold: #cebd67;
+        --paper: #f6f4ec;
+        --black: #0a0a09;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--black);
+        color: var(--paper);
+        font:
+          700 40px/1 'DM Sans',
+          sans-serif;
+      }
+      /* A arte tem 1080 × 1920. Informações principais entre 240 e 1640 px. */
+      main {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        isolation: isolate;
+        background: var(--black);
+      }
+      h1 {
+        margin: 0;
+      }
+      .stage,
+      .crowd,
+      .rip,
+      .ink,
+      .type,
+      .concert,
+      .seal,
+      .tag,
+      .edicao,
+      .chegando,
+      .local,
+      .signature,
+      .fibre,
+      .crease {
+        position: absolute;
+      }
+      .stage {
+        inset: 0;
+        isolation: isolate;
+      }
+      .crowd {
+        top: 480px;
+        left: -80px;
+        width: 1330px;
+        height: 1440px;
+        object-fit: cover;
+        object-position: 40% 74%;
+        filter: grayscale(1) contrast(1.5);
+        opacity: 0.96;
+      }
+      .stage::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: linear-gradient(
+          var(--black) 360px,
+          #090909dd 520px,
+          transparent 770px,
+          #08080780 1050px,
+          #090908e2 1260px,
+          #090908dc 1610px,
+          #09090804 1800px
+        );
+      }
+      .stage::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        background: radial-gradient(circle closest-side, #070706f2 65%, transparent 85%) 0 0/7px 7px;
+        mix-blend-mode: multiply;
+        opacity: 0.66;
+      }
+      .type {
+        z-index: 3;
+        width: 1280px;
+        left: -100px;
+        top: 218px;
+        font:
+          400 484px/0.96 Anton,
+          sans-serif;
+        text-align: center;
+        letter-spacing: -0.027em;
+        transform: rotate(-5deg) scaleY(1.09);
+        padding-block: 480px;
+        margin-block: -480px;
+        mask: var(--tinta) 0 0 /860px;
+        color: var(--gold);
+      }
+      .type::before,
+      .type::after {
+        position: absolute;
+        content: 'SALVE';
+        inset-inline: 0;
+        color: transparent;
+        -webkit-text-stroke: 3px var(--gold);
+        opacity: 0.42;
+      }
+      .type::before {
+        bottom: 66.5%;
+      }
+      .type::after {
+        top: 66.5%;
+      }
+      .concert {
+        width: 1560px;
+        height: 1882px;
+        left: -25px;
+        top: 188px;
+        transform-origin: 0 0;
+        transform: scale(0.73);
+        z-index: 4;
+      }
+      .concert .hero,
+      .concert .screen,
+      .concert .cut {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .concert .hero,
+      .concert .screen {
+        clip-path: url(#recorte);
+      }
+      .concert .hero {
+        filter: grayscale(1) brightness(1.12) contrast(1.43);
+      }
+      .concert .screen {
+        background: radial-gradient(#0b0a09 20%, transparent 36%) 0 0/7px 7px;
+        opacity: 0.29;
+        mix-blend-mode: multiply;
+      }
+      .fibre {
+        inset: 0;
+        background: url('../assets/papel.webp') 0 0/500px;
+        pointer-events: none;
+        mix-blend-mode: screen;
+        opacity: 0.11;
+      }
+      .torn {
+        position: absolute;
+        top: 912px;
+        left: -100px;
+        width: 1280px;
+        height: 375px;
+        rotate: -5deg;
+      }
+      .torn .rip {
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        filter: url(#rasgo);
+      }
+      .edicao {
+        top: 64px;
+        left: 0;
+        width: 100%;
+        text-align: center;
+        color: var(--black);
+        text-transform: uppercase;
+        letter-spacing: -0.026em;
+        font:
+          400 235px/1 Anton,
+          sans-serif;
+        white-space: nowrap;
+        mask: var(--tinta) 0 0 /570px;
+        padding-block: 70px;
+        margin-block: -70px;
+      }
+      .edicao sup {
+        font-size: 0.62em;
+        vertical-align: 0.42em;
+        line-height: 0;
+        margin-left: 7px;
+      }
+      .edicao::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: url('../assets/papel.webp');
+        mix-blend-mode: multiply;
+        opacity: 0.1;
+      }
+      .chegando {
+        width: 747px;
+        left: 234px;
+        top: 1219px;
+        rotate: -5deg;
+        color: var(--gold);
+        mask: var(--tinta) 0 0 /620px;
+      }
+      .seal {
+        left: 80px;
+        top: 1357px;
+        rotate: 6deg;
+        width: 168px;
+        filter: brightness(0) invert(1);
+      }
+      .signature {
+        top: 1590px;
+        left: 82px;
+        right: 82px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 38px;
+        font-weight: 750;
+        letter-spacing: -0.029em;
+      }
+      .signature .city {
+        font-size: 31px;
+        font-weight: 850;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+      }
+      .signature .star {
+        width: 45px;
+        fill: var(--gold);
+      }
+      .tag {
+        z-index: 5;
+        width: 142px;
+        height: 105px;
+        left: 277px;
+        top: 639px;
+        rotate: -29deg;
+        fill: var(--paper);
+        mask: var(--tinta) 0 0 /540px;
+      }
+      .ink {
+        z-index: 5;
+        width: 143px;
+        top: 698px;
+        right: 49px;
+        rotate: 4deg;
+        fill: var(--gold);
+        mask: var(--tinta) 0 0 /510px;
+      }
+      .crease {
+        inset: 0;
+        mix-blend-mode: overlay;
+        background:
+          linear-gradient(91deg, transparent 0 35%, #0004 36%, #fff8 36.1%, transparent 36.3%),
+          linear-gradient(179deg, transparent 0 52%, #0005 52.5%, #fff5 52.6%, transparent 53%),
+          linear-gradient(45deg, transparent 60%, #fff4 61%, #0004 61.25%, transparent 62%);
+        opacity: 0.42;
+      }
+
+      .sheets {
+        position: absolute;
+        inset: 0;
+        mask: var(--tinta) 0 0 / 660px;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="stage" aria-hidden="true">
+        <img class="crowd" src="../assets/fotos/publico.webp" alt="" />
+        <div class="type">SALVE</div>
+        <div class="concert">
+          <svg class="cut" viewBox="0 0 1560 1882" fill="none">
+            <defs>
+              <filter
+                id="rasgo"
+                x="-4%"
+                y="-6%"
+                width="108%"
+                height="112%"
+                color-interpolation-filters="sRGB"
+              >
+                <feTurbulence
+                  type="fractalNoise"
+                  baseFrequency=".11 .16"
+                  numOctaves="4"
+                  seed="36"
+                  result="fibra"
+                />
+                <feDisplacementMap
+                  in="SourceGraphic"
+                  in2="fibra"
+                  scale="21"
+                  xChannelSelector="R"
+                  yChannelSelector="G"
+                />
+              </filter>
+              <!-- Silhueta traçada nas coordenadas da foto original, 1560 × 1882. -->
+              <path
+                id="perfil"
+                d="
+                M0 165
+                Q13 158 22 170 L56 252 Q61 268 74 261
+                L55 164 Q51 146 67 144 Q81 141 87 158 L109 246 Q113 260 118 248
+                L103 166 Q102 151 116 149 Q126 147 134 163 C156 204 149 262 183 320
+                C195 311 240 243 262 252 Q281 257 271 274 Q230 313 215 357 Q181 421 163 424
+                C162 469 176 490 184 551 Q189 572 204 590 Q239 641 255 697 Q263 735 293 754 Q325 766 382 819
+                Q414 825 427 831 Q442 838 451 856 C473 856 492 850 502 874 L509 874 Q511 844 527 849 Q542 852 550 864
+                C584 863 622 853 637 875 L646 904 L661 902 L658 881 C629 853 628 823 631 795
+                Q628 765 641 724 L644 708 Q618 634 633 582 L629 571 L639 576 L636 560 L649 562
+                Q654 540 689 531 L687 526 L695 528 Q727 487 768 486 Q799 486 865 517 L898 539 L917 564
+                L927 587 L937 631 Q959 695 949 738 L930 802 L910 835 L901 884 L887 893 Q900 896 902 918
+                Q950 879 1014 878 Q1032 853 1066 836 Q1097 791 1135 780 Q1152 769 1150 732
+                C1150 634 1187 610 1188 459 Q1150 439 1120 379 L1063 327 Q1058 303 1087 308
+                Q1123 317 1149 355 Q1171 311 1155 261 L1159 201 Q1162 181 1178 183
+                Q1191 184 1191 201 L1191 253 L1203 291 L1210 290 L1207 198 Q1205 178 1224 176
+                Q1241 175 1241 193 L1240 245 L1243 284 L1251 291 L1279 208 Q1286 189 1300 197
+                Q1314 203 1309 218 L1287 293 Q1294 306 1306 308 L1371 249 Q1387 237 1394 255 Q1396 267 1378 285
+                L1326 335 C1316 382 1329 402 1293 454 C1284 502 1308 599 1301 670
+                C1296 741 1287 827 1270 849 Q1247 877 1223 944 Q1240 1012 1190 1060 L1073 1203
+                Q1048 1270 1031 1350 H436 L438 1182 L266 965
+                L141 831 C84 787 60 609 55 546 Q66 479 59 441 Q23 396 16 337 L0 311 L0 281
+                Q32 306 38 274L0 202Z"
+              />
+              <clipPath id="recorte"><use href="#perfil" /></clipPath>
+            </defs>
+            <use
+              href="#perfil"
+              stroke="#f6f4ec"
+              stroke-width="26"
+              stroke-linejoin="round"
+              filter="url(#rasgo)"
+            />
+          </svg>
+          <img src="../assets/fotos/louvor.webp" alt="" class="hero" />
+          <div class="screen"></div>
+        </div>
+        <svg class="tag" viewBox="0 0 192 138">
+          <path
+            d="M167 93C130 86 53 38 52 30C48 15 60 13 69 22Q170 88 167 93ZM168 123C126 128 18 109 12 105C-5 96 3 89 19 90L155 116ZM186 66C175 56 145 17 149 10Q152 0 162 7Q180 31 186 66Z"
+          />
+        </svg>
+        <svg class="ink" viewBox="0 0 140 140">
+          <path
+            d="M64 6 81 2 78 49 118 21 125 34 87 61 139 63 138 79 93 77 122 109 108 118 76 85 71 138 54 135 58 91 20 126 11 113 48 79 2 76 4 59 50 62 18 26 31 15 62 50Z"
+          />
+        </svg>
+      </div>
+      <h1 aria-label="A 2ª edição vem aí!">
+        <span class="torn">
+          <svg class="rip" viewBox="0 0 1280 375" aria-hidden="true">
+            <path
+              fill="#f6f4ec"
+              d="M0 35L126 20 161 26 251 19 285 29 336 26 358 18 460 25 513 16 606 28 626 23 676 28 728 16 811 24 870 8 983 19 1040 8 1114 11 1182 29 1280 18V349L1194 345 1127 324 1024 289 960 325 891 368 805 356 728 345 650 313 550 329 449 313 386 347 304 307 235 341 144 332 82 338 0 342Z"
+            />
+          </svg>
+          <span class="edicao">A 2<sup>ª</sup> edição</span>
+        </span>
+        <svg class="chegando" viewBox="0 0 750 325" aria-hidden="true">
+          <defs>
+            <filter id="ink" x="-7%" y="-10%" width="114%" height="120%">
+              <feTurbulence
+                type="fractalNoise"
+                baseFrequency=".17 .32"
+                numOctaves="3"
+                seed="15"
+                result="papel"
+              />
+              <feDisplacementMap
+                in="SourceGraphic"
+                in2="papel"
+                scale="7"
+                xChannelSelector="R"
+                yChannelSelector="G"
+              />
+            </filter>
+          </defs>
+          <g
+            fill="currentColor"
+            filter="url(#ink)"
+            fill-rule="evenodd"
+            transform="translate(69 67) skewX(-13)"
+          >
+            <!-- Vem -->
+            <path
+              d="M1 13L12 5L16 12L24 7L37 12L43 133Q80 52 97 4L109 10L114 2L131 12C120 50 77 158 52 194L42 186L35 195L13 183Z"
+            />
+            <path
+              transform="translate(139 3)"
+              d="M-3 21Q38 7 98 6L94 9L102 10L99 14L104 15L105 22L103 24L107 29L99 31L104 35Q74 37 40 48L34 85L92 73L87 79L94 78L91 81L95 86L92 89L96 93L87 96L94 97L33 115L30 150L101 133L95 138L99 138L98 143L104 144L99 149L105 152L100 154L103 158L90 160Q52 173 16 187L9 181L10 178L3 177L3 173L-3 166L0 119L-4 118L-5 108L-8 102L1 96L5 54L0 55L2 51L-3 49L-2 47L-5 44L-5 39L-9 37L-5 35L-10 30L-6 27Z"
+            />
+            <path
+              transform="translate(255 3)"
+              d="M1 179L7 14L14 18L15 11L20 15L28 8L44 12L72 102L115 6L121 10L123 3L132 9L139 5L146 12L144 183L138 179L135 189L127 183L125 187L109 179L111 92L81 154L73 152L71 158L54 148L36 90L34 191L27 187L26 192L14 182L12 189Z"
+            />
+            <!-- Aí! -->
+            <path
+              transform="translate(102 -1)"
+              d="M345 172L350 156L343 149L345 147L341 144L341 136L361 130L420 14L426 17L429 12L431 15L435 12L436 15L444 14L450 19L456 119L461 121L462 127L467 132L466 136L457 139L462 191L458 186L454 188L449 183L449 188L441 182L440 187L436 184L432 186L428 177L425 147L389 156L374 187L371 182L369 185L366 181L362 182L357 176L353 179L354 173L349 177ZM402 126L424 121L424 71Z"
+            />
+            <path
+              transform="translate(578 2)"
+              d="M5 21L16 14L16 11L24 13L29 9L41 13L38 181L31 178L29 187L20 183L14 189L1 183ZM3 5L6 0L3 -3L8 -9L51 -54L58 -47L65 -49L68 -39L62 -34L68 -30L22 2Z"
+            />
+            <path
+              transform="translate(633 1)"
+              d="M11 135Q7 67 14 1L21 5L24 -3L33 0L37 -4L52 0L41 133L33 130L29 136L26 132L21 137ZM1 182L6 153L30 148L40 158L35 185L12 191Z"
+            />
+            <path
+              d="M53 218Q271 183 547 208L532 209Q595 211 646 227L609 221L653 233L606 228L635 237Q502 212 305 226Q167 236 49 249L57 242L46 240L58 236L43 234L56 226L43 227L71 218ZM81 249Q299 220 538 226Q317 229 84 255ZM11 222Q193 192 349 200Q164 200 11 222Z"
+            />
+          </g>
+        </svg>
+      </h1>
+      <img class="seal" src="../assets/salve.png" alt="O Salve é pra Jesus" />
+      <div class="signature">
+        <span class="city">Campinas, SP</span>
+        <svg class="star" viewBox="0 0 48 48" aria-hidden="true">
+          <path
+            d="m19.6 1 8.3.5-1 15.2 11-11.1 5.3 6.2L31 21l15-1 .8 8.1-15.4-1 11.5 10.3-6.1 5.3-9.4-11.8.7 15.8-8.4.2 1.3-16-11.3 12-5.1-6.4 12.1-9.7-15.4 1.3L1 20.5l15.5.5-11-10 5.7-5.7L21 17Z"
+          />
+        </svg>
+        <span>@salveprajesus</span>
+      </div>
+
+      <svg class="sheets" viewBox="0 0 1080 1920" aria-hidden="true">
+        <g filter="url(#rasgo)">
+          <path
+            fill="#f6f4ec"
+            d="M-15 -5H591L507 25 476 21 455 30 396 38 240 71 181 117 161 122 85 136 66 148 49 141 0 174-15 174Z"
+          />
+          <path
+            fill="#cebd67"
+            d="M-15 -11H491L402 19 359 25 332 36 290 39 237 57 210 76 195 82 158 105 116 107 101 113 55 120 23 131-15 157Z"
+          />
+          <path
+            fill="#f6f4ec"
+            d="M525 1934L603 1908 655 1888 682 1891 732 1873 780 1877 804 1866 943 1833 965 1836 1010 1812 1024 1812 1102 1780V1937Z"
+          />
+          <path
+            fill="#cebd67"
+            d="M586 1934L696 1901 739 1888 773 1895 867 1865 915 1852 953 1847 1016 1832 1102 1791V1937Z"
+          />
+        </g>
+      </svg>
+      <div class="crease"></div>
+      <div class="fibre"></div>
+    </main>
+  </body>
+</html>
