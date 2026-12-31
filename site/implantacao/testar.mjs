@@ -14,14 +14,17 @@ const fakeJwt = (role) =>
   ['eyJ0ZXN0IjoxfQ', Buffer.from(JSON.stringify({ role, ref })).toString('base64url'), 'simulado'].join('.');
 const spa = '<div id="root"></div><script src="/assets/aplicativo.js"></script>';
 const ler = (path) => readFileSync(join(tmp, path), 'utf8');
-function preparar(chave, extras = {}) {
+function preparar(chave, extras = {}, arquivo = 'aplicativo.js') {
   tmp = mkdtempSync(join(pasta, 'dist-'));
-  mkdirSync(join(tmp, 'assets'));
-  writeFileSync(join(tmp, 'assets/aplicativo.js'), 'original');
+  mkdirSync(join(tmp, 'assets/fonts'), { recursive: true });
+  writeFileSync(join(tmp, 'assets', arquivo), 'original');
+  writeFileSync(join(tmp, 'assets/fonts/painel.woff2'), 'painel');
   writeFileSync(join(tmp, 'index.html'), spa);
   montar(tmp, { ...mock, VITE_SUPABASE_ANON_KEY: chave, ...extras });
 }
 try {
+  assert.throws(() => preparar('', { VERCEL_ENV: 'preview' }, 'cadastro-a4.pdf'), { code: 'EEXIST' });
+  assert.equal(ler('assets/cadastro-a4.pdf'), 'original');
   for (const chave of ['', 'sb_secret_teste', fakeJwt('service_role')]) {
     assert.throws(() => preparar(chave), /chave pública/);
   }
@@ -45,6 +48,7 @@ try {
     ]);
     assert.equal(ler('admin/index.html'), spa);
     assert.equal(ler('assets/aplicativo.js'), 'original');
+    assert.equal(ler('assets/fonts/painel.woff2'), 'painel');
     assert.match(ler('index.html'), /Vem conhecer a Cristo/);
     assert.ok(!existsSync(join(tmp, 'revisao')));
     for (const rota of ['oracao', 'cadastro', 'cadastrovoluntario', 'quero-servir', 'coleta']) {

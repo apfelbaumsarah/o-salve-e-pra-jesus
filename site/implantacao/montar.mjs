@@ -1,7 +1,7 @@
 // No repositório Vite, esta pasta fica em site/implantacao. Só escrevemos no dist da compilação.
 import {
   copyFileSync,
-  cpSync,
+  constants,
   existsSync,
   mkdirSync,
   readFileSync,
@@ -16,6 +16,20 @@ const site = fileURLToPath(new URL('../', import.meta.url));
 const read = (file) => readFileSync(file, 'utf8');
 const digest = (text) => createHash('sha256').update(text).digest('hex').slice(0, 12);
 const projeto = 'https://nqtbkvntwihznwlfxuyf.supabase.co';
+
+// O Vite já criou dist/assets. Reuse pastas, mas nunca substitua arquivos do painel.
+function copiarAssets(origem, destino) {
+  mkdirSync(destino, { recursive: true });
+  for (const entrada of readdirSync(origem, { withFileTypes: true })) {
+    const nome = entrada.name;
+    if (['.DS_Store', 'acoes', 'perfil.jpg', 'microfone.svg'].includes(nome)) continue;
+    const de = join(origem, nome);
+    const para = join(destino, nome);
+    if (entrada.isDirectory()) copiarAssets(de, para);
+    else if (entrada.isFile()) copyFileSync(de, para, constants.COPYFILE_EXCL);
+    else throw Error('Tipo de arquivo inesperado: ' + de);
+  }
+}
 
 // Filtra o tipo da chave antes de incluir qualquer valor no JS público.
 // O servidor Supabase é responsável pela autenticação e pelas políticas de acesso.
@@ -56,12 +70,7 @@ export function montar(dist, env) {
   mkdirSync(join(dist, 'admin'), { recursive: true });
   copyFileSync(index, join(dist, 'admin/index.html'));
   mkdirSync(join(dist, 'pages'), { recursive: true });
-  cpSync(join(site, 'assets'), join(dist, 'assets'), {
-    recursive: true,
-    force: false,
-    errorOnExist: true,
-    filter: (path) => !['.DS_Store', 'acoes', 'perfil.jpg', 'microfone.svg'].includes(basename(path)),
-  });
+  copiarAssets(join(site, 'assets'), join(dist, 'assets'));
   for (const name of ['app.js', 'styles.css', 'shared.js']) {
     copyFileSync(join(site, name), join(dist, name));
   }
