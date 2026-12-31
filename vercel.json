@@ -4,6 +4,7 @@
   "outputDirectory": "dist",
   "trailingSlash": true,
   "redirects": [
+    { "source": "/admin/anterior/", "destination": "/admin/", "permanent": false },
     {
       "source": "/admin/anterior/:path*",
       "destination": "/admin/",
@@ -33,6 +34,8 @@
     }
   ],
   "rewrites": [
+    { "source": "/galeria/:slug/", "destination": "/galeria-dinamica/index.html" },
+    { "source": "/galeria/:slug/:page/", "destination": "/galeria-dinamica/index.html" },
     { "source": "/galeria/:slug/:page*", "destination": "/galeria-dinamica/index.html" }
   ]
 }
