@@ -1,5 +1,6 @@
 (() => {
   const form = document.querySelector('.inscricao');
+  const { instagramLocal, telefoneLocal, numeroValido, formatarTelefone, mascaraCelular } = globalThis.salveContatos;
   const kind = form.dataset.tipo;
   const cfg = window.salveConfig;
   // A prévia não recebe a chave de produção. Os dois domínios oficiais usam o mesmo projeto.
@@ -8,6 +9,14 @@
     cfg?.origens?.includes(location.origin) &&
     Boolean(cfg.chavePublicavel) &&
     cfg.projeto?.startsWith('https://');
+  const instagram = form.elements.namedItem('instagram');
+  if (instagram) {
+    instagram.placeholder = '@nome, /nome ou link do perfil';
+    instagram.addEventListener('blur', () => {
+      const usuario = instagramLocal(instagram.value);
+      if (usuario) instagram.value = '@' + usuario;
+    });
+  }
   const steps = [...form.querySelectorAll('.passo')];
   const shell = form.closest('.form-shell');
   const status = form.querySelector('.andamento');
@@ -19,7 +28,24 @@
   const review = form.querySelector('.form-preview');
   const done = shell.querySelector('.form-done');
   const phone = form.elements.namedItem('whatsapp');
-  const names = ['name', 'whatsapp'];
+  const telefone = form.elements.namedItem('phone');
+  const mesmo = form.querySelector('[data-mesmo-numero]');
+  if (mesmo) {
+    const alternar = () => {
+      phone.closest('label').hidden = phone.disabled = mesmo.checked;
+      phone.autocomplete = 'off';
+      telefone.placeholder = mesmo.checked ? '(00) 00000-0000' : 'Seu número com DDD';
+    };
+    mesmo.addEventListener('change', alternar);
+    form.addEventListener('reset', () => queueMicrotask(alternar));
+    form.addEventListener('formdata', ({ formData }) => {
+      if (mesmo.checked) formData.set('whatsapp', formData.get('phone'));
+    });
+    alternar();
+  }
+  const names = kind === 'coleta'
+    ? ['name', 'whatsapp']
+    : ['name', 'whatsapp', 'phone', 'email', 'instagram'];
   const tables = {
     oracao: 'prayer_requests',
     cadastro: 'registrations',
@@ -39,32 +65,24 @@
     'Molho de tomate',
     'Enlatados',
   ];
-  const cleanPhone = (number) =>
-    number
-      .replace(/\D/g, '')
-      .replace(/^55(?=\d{11}$)/, '')
-      .slice(0, 11);
   let current = 0;
   let pending = false;
 
-  function format(value) {
-    const digits = cleanPhone(value);
-    if (digits.length <= 2) return digits;
-    return (
-      '(' + digits.slice(0, 2) + ') ' + digits.slice(2, 7) + (digits.length > 7 ? '-' + digits.slice(7) : '')
-    );
+  for (const campo of [phone, telefone].filter(Boolean)) {
+    campo.removeAttribute('maxlength');
+    campo.addEventListener('input', () => {
+      if (campo !== phone && !mesmo?.checked) return;
+      const after = campo.value.length - campo.selectionStart;
+      campo.value = mascaraCelular(campo.value);
+      if (after) {
+        const cursor = Math.max(0, campo.value.length - after);
+        campo.setSelectionRange(cursor, cursor);
+      }
+    });
+    campo.addEventListener('blur', () => {
+      if (numeroValido(campo.value)) campo.value = formatarTelefone(telefoneLocal(campo.value));
+    });
   }
-  phone.removeAttribute('maxlength');
-  phone.addEventListener('input', () => {
-    const position = phone.selectionStart;
-    const after = phone.value.length - position;
-    phone.value = format(phone.value);
-    if (after)
-      phone.setSelectionRange(
-        Math.max(0, phone.value.length - after),
-        Math.max(0, phone.value.length - after),
-      );
-  });
 
   // A arrecadação só transfere os nomes dos alimentos da lista, nunca dados do doador.
   if (kind === 'coleta') {
@@ -109,7 +127,7 @@
     if (group) group.querySelector('legend').after(error);
     else input.after(error);
     input.setAttribute('aria-invalid', 'true');
-    input.setAttribute('aria-describedby', 'erro-campo');
+    input.setAttribute('aria-describedby', [input.getAttribute('aria-describedby'), 'erro-campo'].filter(Boolean).join(' '));
     error.textContent = message;
     input.focus();
     input.scrollIntoView({ block: 'center', behavior: 'instant' });
@@ -118,7 +136,9 @@
   function clearErrors() {
     for (const input of form.querySelectorAll('[aria-invalid]')) {
       input.removeAttribute('aria-invalid');
-      input.removeAttribute('aria-describedby');
+      const descricao = input.getAttribute('aria-describedby')?.replace(/\s*erro-campo$/, '');
+      if (descricao) input.setAttribute('aria-describedby', descricao);
+      else input.removeAttribute('aria-describedby');
     }
     error.textContent = '';
     if (error.parentElement !== form) form.querySelector('.form-actions').before(error);
@@ -126,9 +146,26 @@
   function validate(step) {
     clearErrors();
     for (const input of step.querySelectorAll('input,textarea')) {
+      if (input.disabled) continue;
       if (input.required && !input.value.trim()) return invalid(input, 'Preencha este campo para continuar.');
-      if (input === phone && cleanPhone(input.value).length !== 11)
-        return invalid(input, 'Informe o WhatsApp com o DDD e mais nove dígitos.');
+      if (input.value.trim()) {
+        const valor = input.value.trim();
+        if (input === phone || input === telefone) {
+          const celular = input === phone || mesmo?.checked;
+          if (!numeroValido(valor, celular))
+            return invalid(input, celular
+              ? 'Informe o celular com DDD e nove dígitos, começando com 9.'
+              : 'Informe o telefone com DDD e oito ou nove dígitos.');
+          input.value = formatarTelefone(telefoneLocal(valor));
+        }
+        if (input === instagram) {
+          const perfil = instagramLocal(valor);
+          if (!perfil) return invalid(input, 'Use o nome de usuário ou o link do seu perfil do Instagram.');
+          input.value = '@' + perfil;
+        }
+        if (input.type === 'email' && !/^[^@\s]+@[^@\s]+\.[^@.\s]+$/.test(valor))
+          return invalid(input, 'Confira o endereço de e-mail.');
+      }
       if (!input.validity.valid) {
         if (input.type === 'radio') return invalid(input, 'Escolha uma das respostas para continuar.');
         if (input.type === 'email') return invalid(input, 'Confira o endereço de e-mail.');
@@ -145,11 +182,12 @@
     const get = (key) => String(data.get(key) ?? '').trim();
     const pick = (keys) => Object.fromEntries(keys.map((k) => [k, get(k)]));
     const contact = pick(names);
+    if (mesmo?.checked) contact.whatsapp = contact.phone;
     if (kind === 'oracao') return { ...contact, request: get('request') };
     if (kind === 'cadastro')
       return {
         ...contact,
-        ...pick(['email', 'city', 'neighborhood', 'prayer_request']),
+        ...pick(['city', 'neighborhood', 'prayer_request']),
         attends_church: get('attends_church') === 'true',
         has_bible: get('has_bible') === 'true',
         wants_updates: data.has('wants_updates'),
@@ -174,7 +212,7 @@
     if (get('other_talent')) talents.push('[Outro] ' + get('other_talent'));
     return {
       ...contact,
-      ...pick(['age', 'city', 'instagram', 'motivation', 'notes']),
+      ...pick(['age', 'city', 'motivation', 'notes']),
       talents,
       how_to_help: data.getAll('how_to_help'),
       availability: data.getAll('availability'),
@@ -186,11 +224,14 @@
     list.replaceChildren();
     const entries = new Map();
     for (const input of form.querySelectorAll('input,textarea')) {
+      if (input.disabled || input === mesmo) continue;
       const choice = ['checkbox', 'radio'].includes(input.type);
       if (choice ? !input.checked : !input.value.trim()) continue;
       const legend = input.closest('.escolhas')?.querySelector('legend');
       const label = input.closest('label').querySelector('span').textContent.trim();
-      const key = (legend?.textContent || label).split('(')[0].trim();
+      const key = input === telefone && mesmo?.checked
+        ? 'Telefone e WhatsApp com DDD'
+        : (legend?.textContent || label).split('(')[0].trim();
       const value = choice ? (legend ? label : 'Sim') : input.value.trim();
       entries.set(key, [...(entries.get(key) || []), value]);
     }

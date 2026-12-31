@@ -1,46 +1,53 @@
 <fieldset class="passo" data-title="Seus dados">
   <legend>Seus dados</legend>
-  <label class="campo inteiro">
+  <label class="campo">
     <span>Como a gente te chama?</span>
     <input type="text" name="name" autocomplete="name" placeholder="Seu nome ou apelido" required />
-  </label>
-  <label class="campo">
-    <span>WhatsApp com DDD</span>
-    <input
-      type="tel"
-      name="whatsapp"
-      autocomplete="tel-national"
-      placeholder="(00) 00000-0000"
-      maxlength="15"
-      required
-    />
   </label>
   <label class="campo">
     <span>
       Idade
       <small>(opcional)</small>
     </span>
-    <input type="number" name="age" inputmode="numeric" min="1" step="1" placeholder="25" />
+    <input type="text" name="age" inputmode="numeric" pattern="[1-9][0-9]{0,2}" placeholder="Sua idade" />
   </label>
   <label class="campo">
-    <span>
-      Cidade ou bairro
-      <small>(opcional)</small>
-    </span>
-    <input type="text" name="city" autocomplete="address-level2" placeholder="Campinas, Taquaral" />
+    <span>Cidade</span>
+    <input type="text" name="city" autocomplete="address-level2" placeholder="Sua cidade" required />
   </label>
   <label class="campo">
-    <span>
+    <span>E-mail</span>
+    <input type="email" name="email" autocomplete="email" placeholder="Digite seu e-mail" required />
+  </label>
+  <div class="telefones-voluntario inteiro">
+    <label class="campo">
+      <span>Telefone com DDD</span>
+      <input type="tel" name="phone" placeholder="(00) 00000-0000" autocomplete="tel-national" required />
+    </label>
+    <label class="aceite">
+      <input type="checkbox" data-mesmo-numero aria-controls="whatsapp-voluntario" checked />
+      <span>Este também é meu WhatsApp</span>
+    </label>
+    <label class="campo" id="whatsapp-voluntario">
+      <span>WhatsApp com DDD</span>
+      <input type="tel" name="whatsapp" autocomplete="tel-national" placeholder="(00) 00000-0000" required />
+    </label>
+  </div>
+  <label class="campo inteiro">
+    <span id="rotulo-instagram">
       Instagram
       <small>(opcional)</small>
     </span>
     <input
       type="text"
       name="instagram"
-      placeholder="Nome de usuário"
+      placeholder="Nome de usuário ou link do perfil"
+      aria-labelledby="rotulo-instagram"
+      aria-describedby="dica-instagram"
       autocapitalize="none"
       spellcheck="false"
     />
+    <small id="dica-instagram">Com seu Instagram, a equipe da Salve te encontra mais rápido.</small>
   </label>
 </fieldset>
 <fieldset class="passo" data-title="Como servir">

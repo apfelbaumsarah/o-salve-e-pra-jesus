@@ -24,6 +24,8 @@ for (const file of ['app.js', 'shared.js', 'pages/cena.js', 'pages/cartaz.html']
 }
 
 const photos = [...read('pages/fotos.js').matchAll(/'([0-9a-f-]{36})'/g)].map((match) => match[1]);
+const logo = readFileSync('assets/salve.png').toString('base64');
+assert.ok(read('assets/favicon.svg').includes('href="data:image/png;base64,' + logo + '"'), 'Confira a logo da aba');
 assert.equal(photos.length, 610, 'Confira o número de fotos da primeira edição');
 assert.equal(new Set(photos).size, photos.length, 'Há fotos repetidas');
 for (let n = 1; n <= Math.ceil(photos.length / 50); n++) {
@@ -33,6 +35,7 @@ for (let n = 1; n <= Math.ceil(photos.length / 50); n++) {
 }
 for (const file of documents) {
   const html = read(file);
+  assert.match(html, /<link rel="icon" href="(?:\.\.\/)*assets\/favicon\.svg\?v=salve\d+"/, file);
   const names = [...html.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]);
   ids.set(file, new Set(names));
   assert.equal(ids.get(file).size, names.length, 'IDs repetidos em ' + file);

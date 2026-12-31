@@ -9,6 +9,13 @@ process.chdir(fileURLToPath(new URL('.', import.meta.url)));
 const read = (f) => readFileSync(f, 'utf8');
 const versioned = (file) =>
   file + '?v=' + createHash('sha256').update(readFileSync(file)).digest('hex').slice(0, 12);
+// Incorpora a marca original para a aba funcionar sem carregar imagens externas ao SVG.
+const marca = readFileSync('assets/salve.png').toString('base64');
+writeFileSync('assets/favicon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 384" width="384" height="384">
+  <rect width="384" height="384" rx="48" fill="#101010"/>
+  <image x="12" y="58" width="360" height="268" href="data:image/png;base64,${marca}"/>
+</svg>
+`);
 const home = read('index.html');
 for (const marker of [
   '<main id="principal">',
@@ -23,7 +30,7 @@ for (const marker of [
 const header = home.slice(0, home.indexOf('<main id="principal">'));
 const footer = home.slice(home.indexOf('<footer>'), home.indexOf('</footer>') + 9);
 const album = 'galeria/salve-pra-jesus-1-edicao';
-const forms = ['config', 'formularios'];
+const forms = ['config', 'contatos', 'formularios'];
 const routes = [
   [
     'acenaecristo',

@@ -329,6 +329,19 @@
 .aceite input {
   margin-top: 2px;
 }
+.telefones-voluntario {
+  display: grid;
+  gap: 10px;
+}
+.telefones-voluntario .aceite {
+  font-size: 14px;
+  align-items: center;
+  min-height: 30px;
+  width: fit-content;
+}
+.telefones-voluntario input[type='checkbox'] {
+  margin: 0;
+}
 .andamento {
   display: flex;
   align-items: center;
