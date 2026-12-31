@@ -62,11 +62,12 @@
 @media (max-width: 500px) {
   .page-oracao .form-lead img {
     object-position: 50% 85%;
+    height: min(100%, 76vw);
   }
   .page-oracao .form-lead::before {
     background:
       linear-gradient(90deg, #10100fcc 14%, #10100f8f 55%, transparent 74%),
-      linear-gradient(0deg, #10100ff0, transparent 60%);
+      linear-gradient(0deg, #10100f 13%, transparent 60%);
   }
 }
 @media (min-width: 841px) {
