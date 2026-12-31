@@ -570,7 +570,7 @@ h2 {
   position: absolute;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   left: -1%;
   width: 102%;
   top: 2vw;
@@ -588,9 +588,21 @@ h2 {
   mix-blend-mode: multiply;
   opacity: 0.055;
 }
-.words {
+.tape-loop {
   display: flex;
   flex: none;
+  width: max-content;
+  min-width: 200%;
+  animation: rolar-faixa 24s linear infinite;
+}
+@keyframes rolar-faixa {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+.words {
+  display: flex;
+  flex: 1 0 auto;
+  justify-content: space-around;
   align-items: center;
   gap: clamp(32px, 3.3vw, 90px);
   padding-right: clamp(32px, 3.3vw, 90px);
@@ -1574,13 +1586,9 @@ dialog .circle {
     animation: none !important;
   }
 }
-.words {
-  transform: translateX(var(--offset, 0px));
-}
 @media (max-width: 700px) {
-  .tape {
-    justify-content: flex-start;
-    padding-left: 6vw;
+  .tape-loop {
+    animation-duration: 19s;
   }
 }
 

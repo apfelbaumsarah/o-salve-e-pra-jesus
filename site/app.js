@@ -6,9 +6,11 @@ const tape = document.querySelector('.tape');
 const words = tape.firstElementChild;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-// A faixa acompanha a rolagem, sem rotação automática de conteúdo.
-tape.prepend(words.cloneNode(true));
-tape.append(words.cloneNode(true));
+// Duas cópias idênticas deixam o fim de uma volta coincidir com o início da próxima.
+const strip = document.createElement('div');
+strip.className = 'tape-loop';
+strip.append(words, words.cloneNode(true));
+tape.append(strip);
 let activeSection;
 function updatePage() {
   const section = sections.filter((s) => s.getBoundingClientRect().top < innerHeight * 0.34).pop();
@@ -20,8 +22,6 @@ function updatePage() {
       else link.removeAttribute('aria-current');
     }
   }
-  const shift = reducedMotion.matches ? 0 : Math.min(window.scrollY * 0.14, 200);
-  tape.style.setProperty('--offset', -shift + 'px');
 }
 let scheduled = false;
 function scheduleUpdate() {
@@ -34,7 +34,6 @@ function scheduleUpdate() {
 }
 window.addEventListener('scroll', scheduleUpdate, { passive: true });
 window.addEventListener('resize', scheduleUpdate);
-reducedMotion.addEventListener('change', updatePage);
 updatePage();
 
 function onSwipe(element, move) {
