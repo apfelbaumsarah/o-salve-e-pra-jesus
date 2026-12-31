@@ -91,10 +91,7 @@ const AdminDonut: React.FC<AdminDonutProps> = ({ labels, values, colors, centerL
 
 export default function AdminPanel() {
   const MAIN_ADMIN_EMAIL = 'contato@salveprajesus.org';
-  const MASTER_ADMIN_PASSWORD = 'SallveJS*08';
-  const MASTER_ADMIN_STORAGE_KEY = 'salve_master_admin_logged_in';
   const TAB_CACHE_TTL_MS = 60 * 1000;
-  const LEGACY_BLOCKED_EMAIL = 'sarahb.contato@gmail.com';
 
   const tabDataCacheRef = useRef<Map<Tab, { timestamp: number; data: any; events?: any[]; teamRows?: any[]; settings?: any }>>(new Map());
   const [serverCounts, setServerCounts] = useState<{ registrations?: number; prayers?: number; volunteers?: number } | null>(null);
@@ -203,31 +200,27 @@ export default function AdminPanel() {
 
   useEffect(() => {
     let mounted = true;
-    supabase.auth.getSession().then(({ data: { session } }) => {
+    let anterior: string | null = null;
+    // Só uma sessão da Supabase pode iniciar a consulta. Descarte dados ao trocar de conta.
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_evento, session) => {
       if (!mounted) return;
-      if (session?.user) {
-        setUser(session.user);
-      } else {
-        try {
-          const isMasterLoggedIn = window.localStorage.getItem(MASTER_ADMIN_STORAGE_KEY) === '1';
-          if (isMasterLoggedIn) {
-            setUser({
-              id: 'master-admin-local',
-              email: MAIN_ADMIN_EMAIL,
-              role: 'authenticated',
-              app_metadata: {},
-              user_metadata: {},
-              aud: 'authenticated',
-              created_at: new Date().toISOString(),
-            } as any);
-          }
-        } catch {}
+      const atual = session?.user ?? null;
+      if (anterior !== (atual?.id ?? null)) {
+        tabDataCacheRef.current.clear();
+        setServerCounts(null);
+        setTeamRows([]);
+        setData([]);
+        setSelectedRegistration(null);
+        setSelectedIds(new Set());
+        setItemToDelete(null);
+        setDeletePassword('');
+        setMemberPassword('');
+        setHasAccess(false);
+        setUserProfile(null);
+        setIsCheckingAccess(Boolean(atual));
       }
-      setLoading(false);
-    });
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-      if (!mounted) return;
-      setUser(session?.user ?? null);
+      anterior = atual?.id ?? null;
+      setUser(atual);
       setLoading(false);
     });
     return () => {
@@ -237,50 +230,41 @@ export default function AdminPanel() {
   }, []);
 
   useEffect(() => {
-    const checkAccess = async () => {
-      if (!user?.email) {
-        setHasAccess(false);
-        setIsCheckingAccess(false);
-        return;
-      }
-
-      if (user.email === LEGACY_BLOCKED_EMAIL) {
-        setHasAccess(false);
-        setIsCheckingAccess(false);
-        return;
-      }
-
-      if (user.email === MAIN_ADMIN_EMAIL) {
-        setUserProfile({ role: 'super_admin', church_id: null, church_name: null });
-        setHasAccess(true);
-        setIsCheckingAccess(false);
-        return;
-      }
-
-      const { data: row } = await supabase
+    let cancelado = false;
+    async function conferir() {
+      if (!user?.id || !user?.email) return null;
+      const {data, error} = await supabase.auth.getUser();
+      const conta = data?.user;
+      if (error || !conta?.email_confirmed_at || conta.id !== user.id || conta.email !== user.email) return null;
+      const {data: row, error: falha} = await supabase
         .from('team')
-        .select('email, role_type, church_id, churches(name)')
-        .eq('email', user.email)
+        .select('email, active, role_type, church_id, churches(name)')
+        .eq('email', conta.email)
         .maybeSingle();
-
-      if (row) {
-        setUserProfile({
-          role: (row.role_type as any) || 'admin',
-          church_id: row.church_id,
-          church_name: (row as any).churches?.name ?? null,
-        });
-        setHasAccess(true);
-      } else {
-        setHasAccess(false);
+      if (falha || (row && row.active !== true)) return null;
+      if (conta.email === MAIN_ADMIN_EMAIL && !row) {
+        const {data: papel, error: erroPapel} = await supabase.rpc('current_user_role');
+        if (!erroPapel && papel === 'super_admin') return {role:'super_admin' as const, church_id:null, church_name:null};
+        return null;
       }
-      setIsCheckingAccess(false);
-    };
-
+      if (!row || !['super_admin','admin','igreja','editor'].includes(row.role_type)) return null;
+      return {
+        role: row.role_type as UserProfile['role'],
+        church_id: row.church_id,
+        church_name: (row as any).churches?.name ?? null,
+      };
+    }
     setIsCheckingAccess(true);
-    checkAccess();
+    conferir().catch(() => null).then(perfil => {
+      if (cancelado) return;
+      setUserProfile(perfil);
+      setHasAccess(Boolean(perfil));
+      setIsCheckingAccess(false);
+    });
+    return () => { cancelado = true; };
   }, [user]);
 
-  const isMainAdmin = user?.email === MAIN_ADMIN_EMAIL;
+  const isMainAdmin = user?.email === MAIN_ADMIN_EMAIL && userProfile?.role === 'super_admin';
 
   const canViewTab = (tab: Tab) => {
     if (!userProfile) return false;
@@ -756,7 +740,6 @@ export default function AdminPanel() {
     setIsLoggingIn(true);
 
     const normalizedEmail = email.trim().toLowerCase();
-    const isMainAdminAttempt = normalizedEmail === MAIN_ADMIN_EMAIL.toLowerCase();
 
     let authError: any = null;
     try {
@@ -769,23 +752,8 @@ export default function AdminPanel() {
       authError = err;
     }
 
+    setPassword('');
     if (!authError) {
-      try { window.localStorage.removeItem(MASTER_ADMIN_STORAGE_KEY); } catch {}
-      setIsLoggingIn(false);
-      return;
-    }
-
-    if (isMainAdminAttempt && password === MASTER_ADMIN_PASSWORD) {
-      try { window.localStorage.setItem(MASTER_ADMIN_STORAGE_KEY, '1'); } catch {}
-      setUser({
-        id: 'master-admin-local',
-        email: MAIN_ADMIN_EMAIL,
-        role: 'authenticated',
-        app_metadata: {},
-        user_metadata: {},
-        aud: 'authenticated',
-        created_at: new Date().toISOString(),
-      } as any);
       setIsLoggingIn(false);
       return;
     }
@@ -795,7 +763,6 @@ export default function AdminPanel() {
   };
 
   const handleLogout = async () => {
-    try { window.localStorage.removeItem(MASTER_ADMIN_STORAGE_KEY); } catch {}
     setUser(null);
     try { await supabase.auth.signOut(); } catch {}
   };
