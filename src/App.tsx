@@ -4,7 +4,6 @@ import { Instagram, Youtube } from 'lucide-react';
 import Navbar from './components/Navbar';
 import Home from './components/Home';
 import RegistrationForm from './components/RegistrationForm';
-import AdminPanel from './components/AdminPanel';
 import QRCodeDisplay from './components/QRCodeDisplay';
 import LiveStream from './components/LiveStream';
 import PrayerRequests from './components/PrayerRequests';
@@ -82,8 +81,6 @@ function App() {
             <Route path="/galeria" element={<GalleryIndex />} />
             <Route path="/galeria/:slug" element={<GalleryEvent />} />
             <Route path="/galeria/:slug/:page" element={<GalleryEvent />} />
-            <Route path="/admin" element={<AdminPanel />} />
-            <Route path="/admin/anterior" element={<AdminPanel />} />
           </Routes>
         </main>
         <footer className="bg-urban-gray pt-12 border-t border-white/5 text-center">

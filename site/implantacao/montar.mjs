@@ -17,16 +17,16 @@ const read = (file) => readFileSync(file, 'utf8');
 const digest = (text) => createHash('sha256').update(text).digest('hex').slice(0, 12);
 const projeto = 'https://nqtbkvntwihznwlfxuyf.supabase.co';
 // A versão vem do build privado. Confirme o pacote integral antes de abrir qualquer arquivo.
-const versaoEquipe = '45a04e9d66b2fe58997b55f7b8bed9b3c2a45fb70134801ee382682ab0bf76ff';
+const versaoEquipe = '5586169db62fd1750eb2d19d9ac1be717587265cbe7760a23caecae57d689a1d';
 export async function baixarEquipe() {
-  const res = await fetch('https://salve-equipe.vercel.app/equipe-v1.json', {
+  const res = await fetch('https://salve-equipe.vercel.app/equipe-v2.json', {
     redirect: 'error', signal: AbortSignal.timeout(20000), cache:'no-store',
   });
-  if (!res.ok) throw Error('Pacote de consulta indisponível. A versão atual será mantida.');
+  if (!res.ok) throw Error('Pacote da equipe indisponível. A versão atual será mantida.');
   return Buffer.from(await res.arrayBuffer());
 }
 
-function instalarConsulta(dist, pacote, chave) {
+function instalarEquipe(dist, pacote, chave) {
   if (!Buffer.isBuffer(pacote) || createHash('sha256').update(pacote).digest('hex') !== versaoEquipe)
     throw Error('Versão do painel ainda não conferida.');
   const itens=JSON.parse(pacote.toString('utf8'));
@@ -38,9 +38,9 @@ function instalarConsulta(dist, pacote, chave) {
     let bytes=Buffer.from(base64,'base64');
     if (arquivo==='index.html') {
       let html=bytes.toString('utf8');
-      if (!html.includes('data-acessos="administracao"') || !html.includes('data-email="pendente"') ||
-          !html.includes('data-publica="__PUBLICA__"') || html.includes('data-atendimentos="ativo"'))
-        throw Error('O painel deve estar configurado para consulta.');
+      if (!html.includes('data-acessos="areas"') || !html.includes('data-email="pendente"') ||
+          !html.includes('data-publica="__PUBLICA__"') || !html.includes('data-atendimentos="ativo"') || /admin\/anterior|versao=anterior|Somente leitura/i.test(html))
+        throw Error('O painel deve estar configurado para a gestão da equipe.');
       html=html.replace('__URL__',projeto).replace('__PUBLICA__',chave);
       if (!chave) {
         html=html.replace('type="email"','disabled type="email"').replace('type="password"','disabled type="password"')
@@ -87,7 +87,7 @@ export function montar(dist, env, pacote) {
   const index = join(dist, 'index.html');
   const app = read(index);
   if (!app.includes('id="root"') || !app.includes('src="/assets/')) {
-    throw Error('A compilação do painel Vite não foi encontrada. Execute o build do aplicativo primeiro.');
+    throw Error('A compilação da galeria Vite não foi encontrada. Execute o build do aplicativo primeiro.');
   }
   const producao = env.VERCEL_ENV === 'production';
   const chave = env.VITE_SUPABASE_ANON_KEY?.trim() || '';
@@ -105,10 +105,10 @@ export function montar(dist, env, pacote) {
   if (loja && !/^\d{10,15}$/.test(loja)) throw Error('Confira o WhatsApp da loja.');
   const ajustarLoja = (conteudo) => (loja ? conteudo.replaceAll('5519983095193', loja) : conteudo);
 
-  // O editor e as galerias dinâmicas continuam sob responsabilidade da SPA.
-  mkdirSync(join(dist, 'admin/anterior'), { recursive: true });
-  copyFileSync(index, join(dist, 'admin/anterior/index.html'));
-  instalarConsulta(dist,pacote,producao?chave:'');
+  // A galeria dinâmica segue na SPA sem uma segunda entrada para o painel.
+  mkdirSync(join(dist, 'galeria-dinamica'), { recursive: true });
+  copyFileSync(index, join(dist, 'galeria-dinamica/index.html'));
+  instalarEquipe(dist,pacote,producao?chave:'');
   mkdirSync(join(dist, 'pages'), { recursive: true });
   copiarAssets(join(site, 'assets'), join(dist, 'assets'));
   for (const name of ['app.js', 'styles.css', 'shared.js']) {
@@ -150,7 +150,7 @@ export function montar(dist, env, pacote) {
   }
   for (const file of [
     'admin/index.html',
-    'admin/anterior/index.html',
+    'galeria-dinamica/index.html',
     'cadastro/index.html',
     'assets/qr-cadastro.png',
     'pages/config.js',

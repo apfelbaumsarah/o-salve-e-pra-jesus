@@ -48,15 +48,19 @@ try {
       'https://www.salveprajesus.com',
       'https://www.salveprajesus.org',
     ]);
-    assert.equal(ler('admin/anterior/index.html'), spa);
+    assert.equal(ler('galeria-dinamica/index.html'), spa);
+    assert.ok(!existsSync(join(tmp,'admin/anterior')));
     const painel=ler('admin/index.html');
     assert.match(painel,/Entrar no painel/);
-    assert.match(painel,/href="https:\/\/www.salveprajesus.org\/admin\/anterior\/"/);
+    assert.doesNotMatch(painel,/Somente leitura|admin\/anterior|versao=anterior/);
+    assert.match(painel,/data-acessos="areas"/);
+    assert.match(painel,/data-atendimentos="ativo"/);
+    assert.doesNotMatch(ler('admin/painel.js'),/Abrir admin anterior|Somente leitura|versao=anterior/);
     assert.ok(painel.includes('data-publica="'+(modo==='production'?chave:'')+'"'));
     assert.equal(painel.includes('disabled type="password"'),modo!=='production');
     assert.match(ler('admin/painel.js'),/Decisões por Cristo/);
     assert.equal(JSON.parse(ler('admin/manifest.webmanifest')).scope,'/admin/');
-    assert.ok(!existsSync(join(tmp,'admin/atendimento-real.js')));
+    for (const arquivo of ['atendimento-real.js','fichas-admin.js','conteudo.js','gestao.js']) assert.ok(existsSync(join(tmp,'admin',arquivo)));
     assert.equal(ler('assets/aplicativo.js'), 'original');
     assert.equal(ler('assets/fonts/painel.woff2'), 'painel');
     assert.match(ler('index.html'), /Vem conhecer a Cristo/);
