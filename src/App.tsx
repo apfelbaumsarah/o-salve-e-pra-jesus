@@ -83,6 +83,7 @@ function App() {
             <Route path="/galeria/:slug" element={<GalleryEvent />} />
             <Route path="/galeria/:slug/:page" element={<GalleryEvent />} />
             <Route path="/admin" element={<AdminPanel />} />
+            <Route path="/admin/anterior" element={<AdminPanel />} />
           </Routes>
         </main>
         <footer className="bg-urban-gray pt-12 border-t border-white/5 text-center">

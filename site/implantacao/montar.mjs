@@ -9,13 +9,52 @@ import {
   writeFileSync,
 } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { resolve, join, basename } from 'node:path';
+import { resolve, join, basename, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const site = fileURLToPath(new URL('../', import.meta.url));
 const read = (file) => readFileSync(file, 'utf8');
 const digest = (text) => createHash('sha256').update(text).digest('hex').slice(0, 12);
 const projeto = 'https://nqtbkvntwihznwlfxuyf.supabase.co';
+// A versão vem do build privado. Confirme o pacote integral antes de abrir qualquer arquivo.
+const versaoEquipe = '45a04e9d66b2fe58997b55f7b8bed9b3c2a45fb70134801ee382682ab0bf76ff';
+export async function baixarEquipe() {
+  const res = await fetch('https://salve-equipe.vercel.app/equipe-v1.json', {
+    redirect: 'error', signal: AbortSignal.timeout(20000), cache:'no-store',
+  });
+  if (!res.ok) throw Error('Pacote de consulta indisponível. A versão atual será mantida.');
+  return Buffer.from(await res.arrayBuffer());
+}
+
+function instalarConsulta(dist, pacote, chave) {
+  if (!Buffer.isBuffer(pacote) || createHash('sha256').update(pacote).digest('hex') !== versaoEquipe)
+    throw Error('Versão do painel ainda não conferida.');
+  const itens=JSON.parse(pacote.toString('utf8'));
+  for (const [arquivo, base64] of Object.entries(itens)) {
+    if (!/^(?:index\.html|manifest\.webmanifest|[\w-]+\.(?:css|js|png)|assets\/(?:[\w-]+\/)*[\w.-]+)$/.test(arquivo))
+      throw Error('Arquivo não previsto no painel.');
+    const destino=join(dist,'admin',arquivo);
+    mkdirSync(dirname(destino),{recursive:true});
+    let bytes=Buffer.from(base64,'base64');
+    if (arquivo==='index.html') {
+      let html=bytes.toString('utf8');
+      if (!html.includes('data-acessos="administracao"') || !html.includes('data-email="pendente"') ||
+          !html.includes('data-publica="__PUBLICA__"') || html.includes('data-atendimentos="ativo"'))
+        throw Error('O painel deve estar configurado para consulta.');
+      html=html.replace('__URL__',projeto).replace('__PUBLICA__',chave);
+      if (!chave) {
+        html=html.replace('type="email"','disabled type="email"').replace('type="password"','disabled type="password"')
+          .replace('Use o e-mail e a senha que você cadastrou no painel da Salve.','Prévia visual. Entre com sua conta apenas no site oficial.');
+      }
+      bytes=Buffer.from(html);
+    }
+    writeFileSync(destino,bytes,{flag:'wx'});
+  }
+  const html=read(join(dist,'admin/index.html'));
+  for(const [,nome] of html.matchAll(/(?:src|href)="\/admin\/([^"?#]+)/g)) {
+    if (!existsSync(join(dist,'admin',nome))) throw Error('Recurso do painel ausente: '+nome);
+  }
+}
 
 // O Vite já criou dist/assets. Reuse pastas, mas nunca substitua arquivos do painel.
 function copiarAssets(origem, destino) {
@@ -44,7 +83,7 @@ function publica(chave) {
   }
 }
 
-export function montar(dist, env) {
+export function montar(dist, env, pacote) {
   const index = join(dist, 'index.html');
   const app = read(index);
   if (!app.includes('id="root"') || !app.includes('src="/assets/')) {
@@ -66,9 +105,10 @@ export function montar(dist, env) {
   if (loja && !/^\d{10,15}$/.test(loja)) throw Error('Confira o WhatsApp da loja.');
   const ajustarLoja = (conteudo) => (loja ? conteudo.replaceAll('5519983095193', loja) : conteudo);
 
-  // A SPA antiga continua responsável pelo painel e pelas galerias dinâmicas.
-  mkdirSync(join(dist, 'admin'), { recursive: true });
-  copyFileSync(index, join(dist, 'admin/index.html'));
+  // O editor e as galerias dinâmicas continuam sob responsabilidade da SPA.
+  mkdirSync(join(dist, 'admin/anterior'), { recursive: true });
+  copyFileSync(index, join(dist, 'admin/anterior/index.html'));
+  instalarConsulta(dist,pacote,producao?chave:'');
   mkdirSync(join(dist, 'pages'), { recursive: true });
   copiarAssets(join(site, 'assets'), join(dist, 'assets'));
   for (const name of ['app.js', 'styles.css', 'shared.js']) {
@@ -110,6 +150,7 @@ export function montar(dist, env) {
   }
   for (const file of [
     'admin/index.html',
+    'admin/anterior/index.html',
     'cadastro/index.html',
     'assets/qr-cadastro.png',
     'pages/config.js',
@@ -121,5 +162,5 @@ export function montar(dist, env) {
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
   if (basename(site) !== 'site') throw Error('Este script deve ser executado dentro do projeto Vite.');
-  montar(resolve(site, '../dist'), process.env);
+  montar(resolve(site, '../dist'), process.env, await baixarEquipe());
 }

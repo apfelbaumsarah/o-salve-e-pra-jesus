@@ -3,8 +3,37 @@
   "buildCommand": "npm run build && node site/build.mjs && node site/test.mjs && node site/implantacao/montar.mjs",
   "outputDirectory": "dist",
   "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/admin/",
+      "has": [{ "type": "query", "key": "versao", "value": "anterior" }],
+      "destination": "/admin/anterior/",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/admin/:path*",
+      "headers": [
+        { "key": "Cache-Control", "value": "private, no-store" },
+        { "key": "Referrer-Policy", "value": "no-referrer" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
+        { "key": "X-Frame-Options", "value": "DENY" }
+      ]
+    },
+    {
+      "source": "/admin/",
+      "headers": [
+        { "key": "Content-Security-Policy", "value": "default-src 'none'; manifest-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://nqtbkvntwihznwlfxuyf.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" }
+      ]
+    },
+    {
+      "source": "/admin/manifest.webmanifest",
+      "headers": [{ "key": "Content-Type", "value": "application/manifest+json; charset=utf-8" }]
+    }
+  ],
   "rewrites": [
-    { "source": "/admin/:path*", "destination": "/admin/index.html" },
-    { "source": "/galeria/:slug/:page*", "destination": "/admin/index.html" }
+    { "source": "/galeria/:slug/:page*", "destination": "/admin/anterior/index.html" }
   ]
 }

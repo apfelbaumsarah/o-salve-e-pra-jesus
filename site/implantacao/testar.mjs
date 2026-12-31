@@ -4,7 +4,8 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { runInNewContext } from 'node:vm';
-import { montar } from './montar.mjs';
+import { montar, baixarEquipe } from './montar.mjs';
+const pacote = process.argv[2] ? readFileSync(process.argv[2]) : await baixarEquipe();
 
 const pasta = mkdtempSync(join(tmpdir(), 'salve-teste-'));
 let tmp;
@@ -14,15 +15,16 @@ const fakeJwt = (role) =>
   ['eyJ0ZXN0IjoxfQ', Buffer.from(JSON.stringify({ role, ref })).toString('base64url'), 'simulado'].join('.');
 const spa = '<div id="root"></div><script src="/assets/aplicativo.js"></script>';
 const ler = (path) => readFileSync(join(tmp, path), 'utf8');
-function preparar(chave, extras = {}, arquivo = 'aplicativo.js') {
+function preparar(chave, extras = {}, arquivo = 'aplicativo.js', pacoteTeste=pacote) {
   tmp = mkdtempSync(join(pasta, 'dist-'));
   mkdirSync(join(tmp, 'assets/fonts'), { recursive: true });
   writeFileSync(join(tmp, 'assets', arquivo), 'original');
   writeFileSync(join(tmp, 'assets/fonts/painel.woff2'), 'painel');
   writeFileSync(join(tmp, 'index.html'), spa);
-  montar(tmp, { ...mock, VITE_SUPABASE_ANON_KEY: chave, ...extras });
+  montar(tmp, { ...mock, VITE_SUPABASE_ANON_KEY: chave, ...extras }, pacoteTeste);
 }
 try {
+  assert.throws(()=>preparar('sb_publishable_teste',{},'aplicativo.js',Buffer.from('troca')),/ainda não conferida/);
   assert.throws(() => preparar('', { VERCEL_ENV: 'preview' }, 'cadastro-a4.pdf'), { code: 'EEXIST' });
   assert.equal(ler('assets/cadastro-a4.pdf'), 'original');
   for (const chave of ['', 'sb_secret_teste', fakeJwt('service_role')]) {
@@ -46,7 +48,15 @@ try {
       'https://www.salveprajesus.com',
       'https://www.salveprajesus.org',
     ]);
-    assert.equal(ler('admin/index.html'), spa);
+    assert.equal(ler('admin/anterior/index.html'), spa);
+    const painel=ler('admin/index.html');
+    assert.match(painel,/Entrar no painel/);
+    assert.match(painel,/href="https:\/\/www.salveprajesus.org\/admin\/anterior\/"/);
+    assert.ok(painel.includes('data-publica="'+(modo==='production'?chave:'')+'"'));
+    assert.equal(painel.includes('disabled type="password"'),modo!=='production');
+    assert.match(ler('admin/painel.js'),/Decisões por Cristo/);
+    assert.equal(JSON.parse(ler('admin/manifest.webmanifest')).scope,'/admin/');
+    assert.ok(!existsSync(join(tmp,'admin/atendimento-real.js')));
     assert.equal(ler('assets/aplicativo.js'), 'original');
     assert.equal(ler('assets/fonts/painel.woff2'), 'painel');
     assert.match(ler('index.html'), /Vem conhecer a Cristo/);
