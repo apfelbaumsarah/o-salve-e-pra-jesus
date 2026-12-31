@@ -59,6 +59,38 @@
 .page-oracao .form-lead img {
   object-position: 50% 68%;
 }
+@media (max-width: 500px) {
+  .page-oracao .form-lead img {
+    object-position: 50% 85%;
+  }
+  .page-oracao .form-lead::before {
+    background:
+      linear-gradient(90deg, #10100fcc 14%, #10100f8f 55%, transparent 74%),
+      linear-gradient(0deg, #10100ff0, transparent 60%);
+  }
+}
+@media (min-width: 841px) {
+  /* Reserve o espaço das mãos antes do texto, inclusive quando a frase quebra de linha. */
+  .page-oracao .form-lead {
+    display: grid;
+    grid-template-rows: minmax(calc(21vw + 16px), 1fr) auto;
+    padding-top: 0;
+    overflow: hidden;
+  }
+  .page-oracao .form-lead > div {
+    grid-row: 2;
+  }
+  .page-oracao .form-lead img {
+    grid-row: 1 / 2;
+    /* A tatuagem termina a 62% da altura da foto. Deixe uma folga antes do título. */
+    object-position: 50% 62%;
+    height: 148%;
+    mask-image: linear-gradient(black 62%, #0008 69%, transparent 95%);
+  }
+  .page-oracao .form-lead::before {
+    background: linear-gradient(0deg, #090908d4, #0c0c0b88 45%, #0c0c0b0a 70%);
+  }
+}
 .form-lead h1 {
   margin: 20px 0 15px;
   font-size: min(7.35vw, 117px);
