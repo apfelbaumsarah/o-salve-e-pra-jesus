@@ -17,7 +17,7 @@ const read = (file) => readFileSync(file, 'utf8');
 const digest = (text) => createHash('sha256').update(text).digest('hex').slice(0, 12);
 const projeto = 'https://nqtbkvntwihznwlfxuyf.supabase.co';
 // A versão vem do build privado. Confirme o pacote integral antes de abrir qualquer arquivo.
-const versaoEquipe = '28d56ead52a6ee46e72eac88760e97ace65b5b725995343aa6d35fdc37c3d1a6';
+const versaoEquipe = 'c0ee0a127b442459c89d03ea9aa2202e320dde1bf8bc3bd816a6b92c5b08f724';
 export async function baixarEquipe() {
   const res = await fetch('https://salve-equipe.vercel.app/equipe-v2.json', {
     redirect: 'error', signal: AbortSignal.timeout(20000), cache:'no-store',
